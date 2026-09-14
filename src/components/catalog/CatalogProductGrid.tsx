@@ -8,7 +8,7 @@ import logoEquipamientos from "@/assets/logos/merpro-equipamientos.png";
 import logoStudio from "@/assets/logos/merpro-studio.png";
 import logoRacing from "@/assets/logos/merpro-racing.png";
 import catalogTallerImg from "@/assets/catalog-taller.jpg";
-import catalogCarrosImg from "@/assets/catalog-carros.jpg";
+import catalogCarrosImg from "@/assets/catalog-studio.png";
 import catalogCamionetaImg from "@/assets/catalog-camioneta.jpg";
 
 interface CatalogProductGridProps {
@@ -29,6 +29,7 @@ const categoryIdentity: Record<string, {
   bannerImage: string;
   accent: string;
   description: string;
+  logoClassName?: string;
 }> = {
   taller: {
     logo: logoEquipamientos,
@@ -40,7 +41,8 @@ const categoryIdentity: Record<string, {
     logo: logoStudio,
     bannerImage: catalogCarrosImg,
     accent: "MerPro Studio",
-    description: "Carros y mobiliario funcional que combinan practicidad, durabilidad y un diseño moderno para organizar cualquier espacio de trabajo.",
+    description: "Organización y movilidad para tu espacio de trabajo.",
+    logoClassName: "h-6 md:h-7",
   },
   racing: {
     logo: logoRacing,
@@ -189,7 +191,7 @@ const CategoryBanner = ({ category, onBack }: { category: CatalogCategory; onBac
           <img
             src={identity.bannerImage}
             alt={category.title}
-            className="h-full w-full object-cover"
+            className="h-full w-full object-cover object-center"
             loading="eager"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/70 to-background/30" />
@@ -201,7 +203,7 @@ const CategoryBanner = ({ category, onBack }: { category: CatalogCategory; onBac
               <img
                 src={identity.logo}
                 alt={identity.accent}
-                className="h-full object-contain brightness-0 invert"
+                className={`object-contain brightness-0 invert ${identity.logoClassName || "h-full"}`}
               />
             </div>
             <h3 className="font-heading text-3xl md:text-5xl text-foreground mb-2">

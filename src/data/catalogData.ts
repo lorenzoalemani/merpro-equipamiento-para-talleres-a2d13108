@@ -72,7 +72,7 @@ import imgStarlinkBarra from "@/assets/products/starlink-barra.jpg";
 
 // Cover images
 import catalogTaller from "@/assets/catalog-taller.jpg";
-import catalogCarros from "@/assets/catalog-carros.jpg";
+import catalogCarros from "@/assets/catalog-studio.png";
 import catalogCamioneta from "@/assets/catalog-camioneta.jpg";
 
 export interface ProductVariant {
@@ -237,7 +237,7 @@ export const catalogs: CatalogCategory[] = [
   {
     id: "carros",
     title: "Carros de Herramientas",
-    subtitle: "Organización y movilidad para tu taller",
+    subtitle: "Organización y movilidad para tu espacio de trabajo.",
     cover: catalogCarros,
     products: [
       {

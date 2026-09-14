@@ -74,7 +74,9 @@ const CatalogProductDetail = ({ categoryId, categoryTitle, product, onBack }: Ca
             <img
               src={categoryLogo}
               alt={`MerPro — ${categoryTitle}`}
-              className="h-full object-contain brightness-0 invert opacity-60"
+              className={`object-contain brightness-0 invert opacity-60 ${
+                categoryId === "carros" ? "h-5" : "h-full"
+              }`}
             />
           </div>
         )}

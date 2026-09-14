@@ -23,7 +23,7 @@ const testimonials: Testimonial[] = [
     name: "Sebastián P.",
     initials: "SP",
     comment:
-      "Los separadores para la Hilux llegaron bien empaquetados y el ajuste fue exacto. Se nota que son fabricados con corte láser. Muy buena atención también.",
+      "Los separadores para la Hilux llegaron bien empaquetados y el ajuste fue exacto. Se nota que son de hierro y no aluminio. Muy buena atención también.",
     product: "Separadores Toyota Hilux",
     stars: 5,
   },

@@ -9,7 +9,7 @@ interface CatalogCategoryGridProps {
   onSelectCategory: (categoryId: string) => void;
 }
 
-const categoryMeta: Record<string, { logo: string; accent: string; tagline: string }> = {
+const categoryMeta: Record<string, { logo: string; accent: string; tagline: string; logoClassName?: string }> = {
   taller: {
     logo: logoEquipamientos,
     accent: "EQUIPAMIENTOS",
@@ -19,6 +19,7 @@ const categoryMeta: Record<string, { logo: string; accent: string; tagline: stri
     logo: logoStudio,
     accent: "STUDIO",
     tagline: "Organización & diseño",
+    logoClassName: "h-5",
   },
   racing: {
     logo: logoRacing,
@@ -93,7 +94,9 @@ const CatalogCategoryGrid = ({ catalogs, onSelectCategory }: CatalogCategoryGrid
                     <img
                       src={meta.logo}
                       alt={`MerPro ${meta.accent}`}
-                      className="h-full object-contain brightness-0 invert opacity-80 group-hover:opacity-100 transition-opacity duration-300"
+                      className={`object-contain brightness-0 invert opacity-80 group-hover:opacity-100 transition-opacity duration-300 ${
+                        meta.logoClassName || "h-full"
+                      }`}
                     />
                   </div>
                 )}

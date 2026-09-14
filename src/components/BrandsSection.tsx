@@ -5,14 +5,6 @@ import logoRacing from "@/assets/logos/merpro-racing.png";
 
 const brands = [
   {
-    logo: logoRacing,
-    alt: "MerPro Racing",
-    label: "RACING",
-    description:
-      "Desarrollamos separadores y accesorios de alto rendimiento para camionetas, pensados para potenciar estilo, seguridad y personalización.",
-    tag: "Separadores & Enganches",
-  },
-  {
     logo: logoEquipamientos,
     alt: "MerPro Equipamientos",
     label: "EQUIPAMIENTOS",
@@ -27,6 +19,14 @@ const brands = [
     description:
       "Diseñamos carros y mobiliario funcional para organizar espacios de trabajo, combinando practicidad, durabilidad y un diseño moderno.",
     tag: "Carros & Mobiliario",
+  },
+  {
+    logo: logoRacing,
+    alt: "MerPro Racing",
+    label: "RACING",
+    description:
+      "Desarrollamos separadores y accesorios de alto rendimiento para camionetas, pensados para potenciar estilo, seguridad y personalización.",
+    tag: "Separadores & Enganches",
   },
 ];
 
