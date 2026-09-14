@@ -75,7 +75,7 @@ const CatalogProductDetail = ({ categoryId, categoryTitle, product, onBack }: Ca
               src={categoryLogo}
               alt={`MerPro — ${categoryTitle}`}
               className={`object-contain brightness-0 invert opacity-60 ${
-                categoryId === "carros" ? "h-5" : "h-full"
+                categoryId === "carros" ? "max-h-4 max-w-[140px]" : "h-full"
               }`}
             />
           </div>

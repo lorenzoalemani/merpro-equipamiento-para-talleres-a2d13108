@@ -19,12 +19,13 @@ const categoryMeta: Record<string, { logo: string; accent: string; tagline: stri
     logo: logoStudio,
     accent: "STUDIO",
     tagline: "Organización & diseño",
-    logoClassName: "h-5",
+    logoClassName: "max-h-4 max-w-[140px] md:max-h-5",
   },
   racing: {
     logo: logoRacing,
     accent: "RACING",
     tagline: "Camionetas & performance",
+    logoClassName: "max-h-6 max-w-[170px]",
   },
 };
 

@@ -42,13 +42,14 @@ const categoryIdentity: Record<string, {
     bannerImage: catalogCarrosImg,
     accent: "MerPro Studio",
     description: "Organización y movilidad para tu espacio de trabajo.",
-    logoClassName: "h-6 md:h-7",
+    logoClassName: "max-h-5 md:max-h-6 max-w-[180px]",
   },
   racing: {
     logo: logoRacing,
     bannerImage: catalogCamionetaImg,
     accent: "MerPro Racing",
     description: "Separadores, enganches y accesorios de alto rendimiento para camionetas, pensados para potenciar estilo, seguridad y personalización.",
+    logoClassName: "max-h-7 md:max-h-8 max-w-[200px]",
   },
 };
 
