@@ -1,0 +1,26 @@
+FOTOS DE MERPRO · cómo subirlas
+================================
+
+1) Entrá al administrador de archivos de tu hosting (cPanel → Administrador de archivos).
+2) Abrí la carpeta de la web (normalmente public_html, donde está la carpeta assets).
+3) Subí este .zip ahí y elegí "Extraer". Te tiene que quedar public_html/fotos/...
+4) Abrí en el navegador:  https://www.merpro.com.ar/fotos/instalar-fotos.php
+   Copia las 60 fotos (productos y logos de marca) que ya están en /assets con los nombres nuevos.
+   Cuando diga "Listo", borrá el archivo instalar-fotos.php.
+
+CÓMO ESTÁ ORDENADO
+  portada/        Fotos grandes del inicio (studio, equipamientos, racing). Solo decorativas.
+  marcas/         Fondo de cada tarjeta de "¿Qué querés equipar?"
+  productos/      Una subcarpeta por marca. Nombre: <id>-<color>-<orden>
+                  ej. productos/studio/carro-14-negro-1.jpg
+                  color: negro, gris, unico (si no tiene color) o extra
+  extras/         Secador, tapas de madera
+  secciones/      Fotos de uso (carro en barbería, elevador, enganche) y fondos de secciones
+  logos/          Logo MerPro, logos de las 3 marcas y de los transportes
+
+PARA CAMBIAR UNA FOTO
+  Subí la nueva con el mismo nombre (reemplazar). Se actualiza sola en la web.
+  Si agregás una nueva, anotala en la planilla "MerPro Web", pestaña Fotos,
+  columna Archivo, ej.  productos/studio/carro-14-negro-2.webp
+
+Tamaño recomendado: portada 1920 px de ancho, productos 900 px, formato .webp o .jpg.
