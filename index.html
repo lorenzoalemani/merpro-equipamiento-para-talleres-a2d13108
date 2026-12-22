@@ -1168,6 +1168,13 @@ footer .fbt{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px
 .stats div{position:relative}
 .stats{margin-top:44px}
 .stats div::before{content:"";position:absolute;left:22px;top:0;width:28px;height:3px;border-radius:0 0 3px 3px;background:var(--ac)}
+
+/* portada en celular: producto siempre centrado y sin zoom entre fotos */
+@media (max-width:760px){
+  .hs-bg img{transform:none!important;transition:opacity 1.2s ease!important}
+  .hs-studio .hs-bg img{object-position:calc(50% + 18px) 0!important}
+  .hs-equip .hs-bg img{object-position:calc(50% - 70px) 50%!important}
+}
 </style>
 </head>
 <body>
