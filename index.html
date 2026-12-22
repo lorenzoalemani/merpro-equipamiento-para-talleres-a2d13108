@@ -1175,6 +1175,11 @@ footer .fbt{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px
   .hs-studio .hs-bg img{object-position:calc(50% + 18px) 0!important}
   .hs-equip .hs-bg img{object-position:calc(50% - 70px) 50%!important}
 }
+
+/* ventanas del celular separadas del fondo: solo se mueve la ventana */
+.sheet,.qz-box,.db{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#ov{touch-action:none}
+.sheet,.qz-box,.db{touch-action:pan-y}
 </style>
 </head>
 <body>
@@ -1527,7 +1532,7 @@ window.__MAIN = () => {
   // Extras de los carros. price null = se confirma por WhatsApp.
   const SEC_IMG_G = '/fotos/extras/secador-gris.webp';
   const SEC_IMG = '/fotos/extras/secador-negro.webp';
-  const EXTRAS = { secador: { name: 'Soporte para secador', price: 25000, img: SEC_IMG }, tapa: { name: 'Tapa de madera', price: null }, mClara: { name: 'madera clara', price: 0, wood: 'url(/fotos/extras/madera-clara-textura.webp) center/cover' }, mOscura: { name: 'madera oscura', price: 0, wood: 'url(/fotos/extras/madera-oscura-textura.webp) center/cover' } };
+  const EXTRAS = { secador: { name: 'Soporte para secador', price: 25000, img: SEC_IMG }, tapa: { name: 'Tapa de madera', price: 40000 }, mClara: { name: 'madera clara', price: 0, wood: 'url(/fotos/extras/madera-clara-textura.webp) center/cover' }, mOscura: { name: 'madera oscura', price: 0, wood: 'url(/fotos/extras/madera-oscura-textura.webp) center/cover' } };
   const WOODS = ['mClara', 'mOscura'];
   const secImg = (c) => c ? SEC_IMG_G : SEC_IMG; // el soporte va del mismo color que el carro
   // Foto de la madera elegida (se suma a las fotos del producto)
@@ -2042,5 +2047,22 @@ window.__MAIN = () => {
   if('IntersectionObserver' in window){ if(st) io.observe(st); if(g) io.observe(g); }
   addEventListener('scroll',chk,{passive:true}); addEventListener('load',chk); chk();
 })();
-</script><script>(function(){var q=document.getElementById('q'),x=document.getElementById('qx'),t;if(!q)return;q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){window.__render&&window.__render();},160)});x.addEventListener('click',function(){q.value='';window.__render&&window.__render();q.focus()});})();</script></body>
+</script><script>(function(){var q=document.getElementById('q'),x=document.getElementById('qx'),t;if(!q)return;q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){window.__render&&window.__render();},160)});x.addEventListener('click',function(){q.value='';window.__render&&window.__render();q.focus()});})();</script><script>
+/* iPhone: con una ventana abierta el fondo queda quieto; al cerrar vuelve al mismo lugar */
+(function () {
+  var b = document.body, y = 0, on = false, last = 0;
+  addEventListener('scroll', function () { if (!on) last = window.scrollY || 0; }, { passive: true });
+  function sync() {
+    var lk = b.classList.contains('lock');
+    if (lk && !on) { on = true; y = window.scrollY || last; b.style.position = 'fixed'; b.style.left = '0'; b.style.right = '0'; b.style.width = '100%'; b.style.top = -y + 'px'; }
+    else if (!lk && on) { on = false; b.style.position = b.style.left = b.style.right = b.style.width = b.style.top = ''; window.scrollTo({ top: y, behavior: 'instant' }); }
+  }
+  new MutationObserver(sync).observe(b, { attributes: true, attributeFilter: ['class'] });
+  // el gesto sobre el fondo oscuro no mueve la página
+  document.addEventListener('touchmove', function (e) {
+    if (!b.classList.contains('lock')) return;
+    if (!e.target.closest('.sheet, .dr, .qz-box')) e.preventDefault();
+  }, { passive: false });
+})();
+</script></body>
 </html>
