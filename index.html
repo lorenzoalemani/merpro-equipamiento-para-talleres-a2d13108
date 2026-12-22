@@ -1195,6 +1195,11 @@ footer .fbt{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px
   .sspm .dim{padding:8px 16px 14px;font-size:13.5px;color:var(--mut)}.sspm .dim b{color:var(--tx)}
   .sspm .dim:empty{padding:0 0 10px}
 }
+
+@media (max-width:900px){
+  .sheet,.dr,.qz-box{will-change:transform}
+  .sheet:before,.dr .dh:before{width:44px;height:5px;top:8px}
+}
 </style>
 </head>
 <body>
@@ -2080,6 +2085,60 @@ window.__MAIN = () => {
     if (!b.classList.contains('lock')) return;
     if (!e.target.closest('.sheet, .dr, .qz-box')) e.preventDefault();
   }, { passive: false });
+})();
+</script><script>
+/* Celular: deslizar hacia abajo para cerrar la ventana del producto, el carrito y la consulta */
+(function () {
+  var mq = window.matchMedia('(max-width:900px)'), ov = document.getElementById('ov');
+  var T = [
+    { el: document.getElementById('sheet'), sc: function (t) { return document.getElementById('sheet'); }, x: 'sClose' },
+    { el: document.getElementById('dr'), sc: function (t) { return t.closest('.db'); }, x: 'dClose' },
+    { el: document.querySelector('.qz-box'), sc: function (t) { return document.querySelector('.qz-box'); }, x: 'qzX', fade: document.querySelector('.qz') }
+  ];
+  T.forEach(function (o) {
+    var el = o.el; if (!el) return;
+    var y0 = 0, x0 = 0, t0 = 0, dy = 0, st = 0, drag = false, dec = false, sc = null, h = 1;
+    el.addEventListener('touchstart', function (e) {
+      if (!mq.matches || e.touches.length !== 1) return;
+      if (e.target.closest('input,textarea,select,.sth,.chips')) return;
+      sc = o.sc(e.target); st = sc ? sc.scrollTop : 0;
+      y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; t0 = Date.now(); dy = 0; drag = false; dec = false; h = el.offsetHeight || 600;
+    }, { passive: true });
+    el.addEventListener('touchmove', function (e) {
+      if (!mq.matches || !t0) return;
+      var y = e.touches[0].clientY, x = e.touches[0].clientX, d = y - y0;
+      if (!dec) {
+        if (Math.abs(d) < 6 && Math.abs(x - x0) < 6) return;
+        dec = true;
+        drag = d > 0 && Math.abs(d) > Math.abs(x - x0) && st <= 0 && (!sc || sc.scrollTop <= 0);
+        if (drag) { el.style.transition = 'none'; if (ov) ov.style.transition = 'none'; if (o.fade) o.fade.style.transition = 'none'; }
+      }
+      if (!drag) return;
+      e.preventDefault();
+      dy = Math.max(0, d);
+      var r = dy < 80 ? dy : 80 + (dy - 80) * 0.9;
+      el.style.transform = 'translateY(' + r + 'px)';
+      var op = String(Math.max(0.15, 1 - dy / h));
+      if (ov) ov.style.opacity = op;
+      if (o.fade) o.fade.style.backgroundColor = 'rgba(14,18,32,' + (0.45 * op) + ')';
+    }, { passive: false });
+    function end() {
+      if (!t0) return;
+      var v = dy / Math.max(1, Date.now() - t0); t0 = 0;
+      if (!drag) return;
+      drag = false;
+      el.style.transition = ''; if (ov) { ov.style.transition = ''; ov.style.opacity = ''; } if (o.fade) { o.fade.style.transition = ''; o.fade.style.backgroundColor = ''; }
+      if (dy > Math.min(140, h * 0.22) || (dy > 50 && v > 0.6)) {
+        el.style.transform = '';
+        var b = document.getElementById(o.x); b && b.click();
+        if (navigator.vibrate) try { navigator.vibrate(8); } catch (e) {}
+      } else {
+        el.style.transform = '';
+      }
+      dy = 0;
+    }
+    el.addEventListener('touchend', end); el.addEventListener('touchcancel', end);
+  });
 })();
 </script></body>
 </html>
