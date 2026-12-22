@@ -1197,8 +1197,35 @@ footer .fbt{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px
 }
 
 @media (max-width:900px){
-  .sheet,.dr,.qz-box{will-change:transform}
+  .sheet,.dr,.qz-box{will-change:transform;backface-visibility:hidden}
+  .ov,.qz{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  .ov{background:rgba(12,13,16,.55)!important}
+  .sheet{box-shadow:0 -10px 30px rgba(0,0,0,.18)!important}
+  body.lock > *:not(.sheet):not(.dr):not(.qz):not(.ov), body.lock > *:not(.sheet):not(.dr):not(.qz):not(.ov) *{animation-play-state:paused!important}
   .sheet:before,.dr .dh:before{width:44px;height:5px;top:8px}
+}
+
+/* detalles finos: íconos dibujados, no con letras */
+.wbub .x{display:block;position:absolute;top:8px;right:8px;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:var(--soft);font-size:0;color:transparent;cursor:pointer}
+.wbub .x::before,.wbub .x::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.8px;border-radius:2px;background:var(--tx2)}
+.wbub .x::before{transform:translate(-50%,-50%) rotate(45deg)}.wbub .x::after{transform:translate(-50%,-50%) rotate(-45deg)}
+.wbub{padding-right:40px}
+.acc summary::after{content:""!important;transform:none!important;background-color:var(--soft);background-image:linear-gradient(var(--tx),var(--tx)),linear-gradient(var(--tx),var(--tx));background-size:12px 2px,2px 12px;background-position:center;background-repeat:no-repeat;transition:background-color .2s,background-size .25s}
+.acc details[open] summary::after{background-color:var(--ac);background-image:linear-gradient(#fff,#fff),linear-gradient(#fff,#fff);background-size:12px 2px,2px 0;background-position:center;background-repeat:no-repeat}
+.sfaq summary::after{background-size:10px 2px,2px 10px}
+.sfaq details[open] summary::after{background-size:10px 2px,2px 0}
+.toast i{flex:none;position:relative;font-size:0;color:transparent}
+.toast i::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:4px;border-left:2px solid var(--tx);border-bottom:2px solid var(--tx);transform:translate(-50%,-70%) rotate(-45deg)}
+@media (max-width:760px){
+  .toast{top:calc(env(safe-area-inset-top) + 104px);max-width:calc(100% - 32px);font-size:13.5px}
+}
+
+@media (max-width:760px){
+  .tcover{position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 12px);background:var(--bg,#fff);z-index:59;pointer-events:none;opacity:0;transition:opacity .2s}
+  body.scl .tcover{opacity:1}
+  .wfab-w{transition:bottom .45s var(--ease),transform .35s var(--ease),opacity .25s}
+  .wfab-w.hide{transform:translateY(calc(100% + 30px));opacity:0;pointer-events:none}
+  .wfab-w.hide>*{pointer-events:none}
 }
 </style>
 </head>
@@ -2091,54 +2118,78 @@ window.__MAIN = () => {
 (function () {
   var mq = window.matchMedia('(max-width:900px)'), ov = document.getElementById('ov');
   var T = [
-    { el: document.getElementById('sheet'), sc: function (t) { return document.getElementById('sheet'); }, x: 'sClose' },
+    { el: document.getElementById('sheet'), sc: function () { return document.getElementById('sheet'); }, x: 'sClose' },
     { el: document.getElementById('dr'), sc: function (t) { return t.closest('.db'); }, x: 'dClose' },
-    { el: document.querySelector('.qz-box'), sc: function (t) { return document.querySelector('.qz-box'); }, x: 'qzX', fade: document.querySelector('.qz') }
+    { el: document.querySelector('.qz-box'), sc: function () { return document.querySelector('.qz-box'); }, x: 'qzX', fade: document.querySelector('.qz') }
   ];
   T.forEach(function (o) {
     var el = o.el; if (!el) return;
-    var y0 = 0, x0 = 0, t0 = 0, dy = 0, st = 0, drag = false, dec = false, sc = null, h = 1;
+    var y0 = 0, x0 = 0, dy = 0, live = false, dec = false, drag = false, sc = null, h = 1, raf = 0, ly = 0, lt = 0, vel = 0;
+    function paint() {
+      raf = 0;
+      el.style.transform = 'translate3d(0,' + dy + 'px,0)';
+      var op = Math.max(0.2, 1 - dy / h);
+      if (ov) ov.style.opacity = op;
+      if (o.fade) o.fade.style.opacity = op;
+    }
     el.addEventListener('touchstart', function (e) {
-      if (!mq.matches || e.touches.length !== 1) return;
-      if (e.target.closest('input,textarea,select,.sth,.chips')) return;
-      sc = o.sc(e.target); st = sc ? sc.scrollTop : 0;
-      y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; t0 = Date.now(); dy = 0; drag = false; dec = false; h = el.offsetHeight || 600;
+      if (!mq.matches || e.touches.length !== 1 || e.target.closest('input,textarea,select,.sth,.chips')) { live = false; return; }
+      sc = o.sc(e.target);
+      y0 = ly = e.touches[0].clientY; x0 = e.touches[0].clientX; lt = Date.now(); vel = 0;
+      dy = 0; live = true; dec = false; drag = false; h = el.offsetHeight || 600;
     }, { passive: true });
     el.addEventListener('touchmove', function (e) {
-      if (!mq.matches || !t0) return;
-      var y = e.touches[0].clientY, x = e.touches[0].clientX, d = y - y0;
+      if (!live) return;
+      var y = e.touches[0].clientY, x = e.touches[0].clientX, d = y - y0, now = Date.now();
       if (!dec) {
-        if (Math.abs(d) < 6 && Math.abs(x - x0) < 6) return;
         dec = true;
-        drag = d > 0 && Math.abs(d) > Math.abs(x - x0) && st <= 0 && (!sc || sc.scrollTop <= 0);
+        // se decide en el primer movimiento: si está arriba de todo y va hacia abajo, la ventana sigue al dedo
+        drag = d > 0 && Math.abs(d) >= Math.abs(x - x0) && (!sc || sc.scrollTop <= 0);
         if (drag) { el.style.transition = 'none'; if (ov) ov.style.transition = 'none'; if (o.fade) o.fade.style.transition = 'none'; }
       }
       if (!drag) return;
       e.preventDefault();
+      vel = (y - ly) / Math.max(1, now - lt); ly = y; lt = now;
       dy = Math.max(0, d);
-      var r = dy < 80 ? dy : 80 + (dy - 80) * 0.9;
-      el.style.transform = 'translateY(' + r + 'px)';
-      var op = String(Math.max(0.15, 1 - dy / h));
-      if (ov) ov.style.opacity = op;
-      if (o.fade) o.fade.style.backgroundColor = 'rgba(14,18,32,' + (0.45 * op) + ')';
+      if (!raf) raf = requestAnimationFrame(paint);
     }, { passive: false });
     function end() {
-      if (!t0) return;
-      var v = dy / Math.max(1, Date.now() - t0); t0 = 0;
-      if (!drag) return;
-      drag = false;
-      el.style.transition = ''; if (ov) { ov.style.transition = ''; ov.style.opacity = ''; } if (o.fade) { o.fade.style.transition = ''; o.fade.style.backgroundColor = ''; }
-      if (dy > Math.min(140, h * 0.22) || (dy > 50 && v > 0.6)) {
-        el.style.transform = '';
-        var b = document.getElementById(o.x); b && b.click();
-        if (navigator.vibrate) try { navigator.vibrate(8); } catch (e) {}
-      } else {
-        el.style.transform = '';
-      }
+      if (!live) return; live = false;
+      if (!drag) return; drag = false;
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      var cerrar = dy > Math.min(130, h * 0.2) || (dy > 30 && vel > 0.45);
+      el.style.transition = 'transform .32s cubic-bezier(.2,.8,.2,1)';
+      if (ov) { ov.style.transition = 'opacity .32s'; ov.style.opacity = ''; }
+      if (o.fade) { o.fade.style.transition = 'opacity .32s'; o.fade.style.opacity = ''; }
+      el.style.transform = '';
+      if (cerrar) { var b = document.getElementById(o.x); b && b.click(); }
+      setTimeout(function () { el.style.transition = ''; if (ov) ov.style.transition = ''; if (o.fade) o.fade.style.transition = ''; }, 360);
       dy = 0;
     }
     el.addEventListener('touchend', end); el.addEventListener('touchcancel', end);
   });
+})();
+</script><script>
+/* Celular: franja arriba del menú al bajar, y el botón de WhatsApp se corre mientras bajás para no tapar los botones */
+(function () {
+  var mq = window.matchMedia('(max-width:760px)'), b = document.body, w = document.getElementById('wfab'), bub = document.getElementById('wBub');
+  var tc = document.createElement('div'); tc.className = 'tcover'; b.appendChild(tc);
+  var last = window.scrollY || 0, t = 0, tick = false;
+  function upd() {
+    tick = false;
+    var y = window.scrollY || 0, d = y - last; last = y;
+    b.classList.toggle('scl', y > 120);
+    if (!mq.matches || !w || b.classList.contains('lock')) return;
+    var abierto = bub && bub.classList.contains('on');
+    if (abierto) { w.classList.remove('hide'); return; }
+    if (y < 420) { w.classList.add('hide'); return; }
+    if (d > 6) w.classList.add('hide'); else if (d < -6) w.classList.remove('hide');
+    clearTimeout(t); t = setTimeout(function () { w.classList.remove('hide'); }, 900);
+  }
+  addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+  // en la portada el botón no tapa las pestañas de marca, salvo que esté el mensaje del asesor
+  if (mq.matches && w && (window.scrollY || 0) < 420) w.classList.add('hide');
+  if (bub) new MutationObserver(function () { if (bub.classList.contains('on')) w.classList.remove('hide'); else if ((window.scrollY || 0) < 420 && mq.matches) w.classList.add('hide'); }).observe(bub, { attributes: true, attributeFilter: ['class'] });
 })();
 </script></body>
 </html>
