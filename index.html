@@ -1180,6 +1180,21 @@ footer .fbt{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px
 .sheet,.qz-box,.db{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #ov{touch-action:none}
 .sheet,.qz-box,.db{touch-action:pan-y}
+
+.sspm{display:none}
+@media (max-width:900px){
+  .sspm{display:block;border-radius:18px;background:var(--solid);border:1px solid var(--line);margin-top:4px}
+  .sspm[hidden]{display:none}
+  .sspm summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-weight:700;font-size:14.5px;color:var(--tx)}
+  .sspm summary::-webkit-details-marker{display:none}
+  .sspm summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+  .sspm[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+  .sspm ul{list-style:none;display:flex;flex-direction:column;gap:8px;padding:0 16px 4px}
+  .sspm li{font-size:14px;display:flex;gap:10px;color:var(--tx2)}
+  .sspm li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--tx);margin-top:8px;flex:none}
+  .sspm .dim{padding:8px 16px 14px;font-size:13.5px;color:var(--mut)}.sspm .dim b{color:var(--tx)}
+  .sspm .dim:empty{padding:0 0 10px}
+}
 </style>
 </head>
 <body>
@@ -1373,6 +1388,7 @@ footer .fbt{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px
       <div class="opt" id="sVars"></div>
       <div class="opt" id="sCols"></div>
       <div class="opt" id="sXs"></div>
+      <details class="sspm" id="sSpecM" open><summary>Características y medidas</summary><ul id="sSpecMl"></ul><div class="dim" id="sDimM"></div></details>
       <div class="sfaq acc" id="sFaq" hidden>
         <details><summary>¿Cuánto tarda?</summary><p>Los carros y el equipamiento se fabrican a pedido: salen de fábrica entre 10 y 15 días hábiles desde que reservás tu lugar. El soporte Starlink y los enganches no son a pedido: te los enviamos apenas confirmás. Después se suma el viaje del transporte.</p></details>
         <details><summary>¿Cómo pago?</summary><p>Lo coordinamos por WhatsApp. Aceptamos transferencia, efectivo y Mercado Pago, o cuotas con Mercado Crédito (con interés).</p></details>
@@ -1879,6 +1895,7 @@ window.__MAIN = () => {
     $('sName').textContent = p.name;
     $('sSpec').innerHTML = (p.spec || []).map((t) => '<li>' + esc(t) + '</li>').join('');
     $('sDim').innerHTML = p.dim ? 'Medidas: <b>' + esc(p.dim) + '</b>' : '';
+    $('sSpecMl').innerHTML = $('sSpec').innerHTML; $('sDimM').innerHTML = $('sDim').innerHTML; $('sSpecM').hidden = !(p.spec && p.spec.length) && !p.dim; $('sSpecM').open = true;
     stkPaint(p, sm.v, sm.c);
     $('sFaq').hidden = true; $('sDoubt').setAttribute('aria-expanded', 'false'); $('sAdd').textContent = '+ Agregar otro producto al pedido'; $('sAdv').hidden = true;
     sPaint(false);
