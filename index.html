@@ -1247,6 +1247,32 @@ footer .fbt{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px
   .ship-c .sl img{max-height:22px}
   .ship-c .sl img.andr{max-height:27px}
 }
+
+/* Opiniones de Google */
+.gsum{display:flex;align-items:center;gap:16px;border-radius:var(--r);padding:16px 20px;margin-bottom:14px;flex-wrap:wrap}
+.gsg .gg{width:30px;height:30px;display:block}
+.gs-n{display:flex;align-items:center;gap:8px}.gs-n b{font-family:Sora,Inter,sans-serif;font-size:30px;font-weight:800;letter-spacing:-.03em;color:var(--tx)}
+.st5 i{font-style:normal;background:linear-gradient(90deg,#FFB800 50%,#D9DCE1 50%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gs-t b{display:block;font-size:14px;color:var(--tx)}.gs-t small{font-size:12.5px;color:var(--mut)}
+.gs-b{margin-left:auto;display:flex;gap:8px}.gsb{height:42px;padding:0 16px;font-size:13.5px}.gsb.dk{background:var(--tx);color:#fff}.gsb.lt{background:var(--soft);color:var(--tx)}
+.op .oh{display:flex;align-items:center;gap:8px}.op .oh .gg{width:18px;height:18px;margin-left:auto;flex:none}.op .when{font-size:12px;color:var(--mut)}
+.op .av{width:40px;height:40px;border-radius:50%;background:#FFF1E6;color:#C24E00;font-weight:800;font-size:13px;display:grid;place-items:center;flex:none}
+.op.wph{padding:0;overflow:hidden}.op .ctop{position:relative;aspect-ratio:4/3;background:var(--soft);cursor:zoom-in}.op .ctop[hidden]{display:none}
+.op .ctop img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.op .ctop:hover img{transform:scale(1.03)}
+.op .pc{position:absolute;right:10px;bottom:10px;background:rgba(15,16,19,.75);color:#fff;font-size:12px;font-weight:700;padding:5px 9px;border-radius:99px}
+.op.wph .cin{padding:16px 20px 20px}
+.rvbox{position:fixed;inset:0;z-index:95;background:rgba(10,11,14,.82);display:grid;place-items:center;padding:16px}.rvbox[hidden]{display:none}
+.rvc{position:relative;width:min(900px,100%);max-height:92vh;background:#fff;border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1.35fr 1fr}
+.rvim{position:relative;background:#111;min-height:320px}.rvim img{width:100%;height:100%;max-height:80vh;object-fit:contain;display:block}
+.rvt{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:8px;overflow:auto}.rvt p{font-size:16px;line-height:1.55;color:var(--tx2)}.rvt b{font-size:14px;color:var(--tx)}.rvt small{font-size:12px;color:var(--mut)}
+.rvX{position:absolute;top:10px;right:10px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.95);cursor:pointer}
+.rvX::before,.rvX::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;border-radius:2px;background:#0F1013}.rvX::before{transform:translate(-50%,-50%) rotate(45deg)}.rvX::after{transform:translate(-50%,-50%) rotate(-45deg)}
+.rvA{position:absolute;top:50%;left:10px;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:22px;line-height:1;cursor:pointer}.rvA.r{left:auto;right:10px}.rvA[hidden]{display:none}
+.rvC{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(15,16,19,.7);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px}.rvC:empty{display:none}
+@media (max-width:760px){
+  .gsum{gap:10px;padding:14px}.gs-n b{font-size:26px}.gs-b{margin:4px 0 0;width:100%}.gs-b .gsb{flex:1;justify-content:center;height:40px;font-size:13px}
+  .rvc{grid-template-columns:1fr;max-height:88vh}.rvim{min-height:0}.rvim img{max-height:55vh}.rvt{padding:18px}
+}
 </style>
 </head>
 <body>
@@ -1372,7 +1398,9 @@ footer .fbt{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px
     <div class="wrap">
       <div class="stats rv" id="stats"><div><b data-to="1000" data-pre="+">+1.000</b><span>clientes en todo el país</span></div><div><b data-to="23">23</b><span>provincias</span></div><div><b data-to="300" data-pre="~">~300</b><span>ciudades</span></div><div><b data-to="3">3</b><span>marcas: Studio, Equipamientos y Racing</span></div></div>
       <div class="sh rv"><div><span class="kick">Opiniones</span><h2>Lo dicen nuestros <span>clientes.</span></h2></div></div>
+      <div class="gsum glass rv"><span class="gsg"><svg class="gg" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span><div class="gs-n"><b>4,5</b><span class="st5" aria-label="4,5 estrellas">★★★★<i>★</i></span></div><div class="gs-t"><b>52 reseñas en Google</b><small>44 de 5 estrellas</small></div><div class="gs-b"><a class="btn gsb dk" href="https://maps.app.goo.gl/HTCPQeDcwNBhR7C8A" target="_blank" rel="noopener">Ver todas</a><a class="btn gsb lt" href="https://maps.app.goo.gl/HTCPQeDcwNBhR7C8A" target="_blank" rel="noopener">Dejar la mía</a></div></div>
       <div class="ops rv" id="ops"></div>
+      <div class="rvbox" id="rvBox" hidden><div class="rvc"><button class="rvX" aria-label="Cerrar"></button><div class="rvim"><img id="rvI" alt=""><button class="rvA" id="rvP" aria-label="Foto anterior">‹</button><button class="rvA r" id="rvX2" aria-label="Foto siguiente">›</button><span class="rvC" id="rvC"></span></div><div class="rvt"><span class="st5">★★★★★</span><p id="rvT"></p><b id="rvN"></b><small>Foto y reseña en Google</small></div></div></div>
     </div>
   </section>
 
@@ -1647,7 +1675,14 @@ window.__MAIN = () => {
   };
   const brandOf = (p) => p.brand || (p.cat === 'carros' ? 'studio' : (p.cat === 'starlink' || (p.cat === 'camionetas' && p.id !== 'rampa-autos')) ? 'racing' : 'equip');
   const BRAND_ORDER = ['studio', 'equip', 'racing'];
-  const R = [['carro-17', 'Compré el carro de 5 cajones para el taller y la calidad es increíble. La pintura al horno quedó perfecta y las correderas telescópicas son muy suaves.', 'Rodrigo M.'], ['hilux', 'Los separadores para la Hilux llegaron bien empaquetados y el ajuste fue exacto. Se nota que son de hierro y no aluminio. Muy buena atención también.', 'Sebastián P.'], ['armarios', 'El armario de 5 puertas galvanizado es una bestia. Lo pusimos en el taller y transformó completamente el espacio. El envío fue rápido y llegó sin daños.', 'Laura G.']];
+  const R = [
+    { n: 'ZARO Estudio de Barbería', a: 'ZB', w: 'Hace 5 meses', t: 'Llegaron 4 carros desde Santa Fe hasta Castelar Bs As en perfecto estado. Todo impecable. La atención es buena y resolvieron todas nuestras dudas. Es sin dudas una herramienta fundamental para nosotros. Gracias MerPro 🫰🏼', f: ['zaro-1', 'zaro-2', 'zaro-3', 'zaro-4', 'zaro-5'] },
+    { n: 'Julián G.', a: 'JG', w: 'Hace 2 meses', t: 'Excelente atención, soy de Buenos Aires y me atendieron súper bien y con confiabilidad. Llegó impecable.', f: [] },
+    { n: 'Agustín B.', a: 'AB', w: 'Hace 3 meses', t: 'Muy buen producto, la verdad excelente.', f: ['agustin-1', 'agustin-2', 'agustin-3'] },
+    { n: 'Pablo', a: 'P', w: 'Hace 7 meses', t: 'Llegó todo en orden, el producto más de lo que esperaba, me facilitó un montón el orden de mis herramientas de trabajo. Muy lindo la verdad, lo volvería a comprar!', f: [] },
+    { n: 'Juanpa R.', a: 'JR', w: 'Hace un mes', t: 'La verdad que excelente todo, tanto la atención al cliente como producto y entrega, nada más que decir, todo perfecto 👏🏿', f: ['juanpa-1'] },
+    { n: 'Ezequiel D.', a: 'ED', w: 'Hace 4 meses', t: 'Muy buen material, excelente espacio para las herramientas, grande, espacioso y muy práctico. Buenos cajones y buen armario.', f: [] }
+  ];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (id) => document.getElementById(id);
   const PHONE = '5493493522047';
@@ -2043,7 +2078,22 @@ window.__MAIN = () => {
   { const b = byId('carro-14'); $('spot').innerHTML = '<div class="sp"><span class="lab">El más elegido</span><img src="' + U(b.imgs[0]) + '" alt="' + esc(b.name) + '" loading="lazy"></div><div class="st"><span class="kick" style="color:rgba(255,255,255,.55)">MerPro Studio</span><h2>' + esc(b.name) + '</h2><p>Dos cajones con correderas telescópicas, bandeja arriba y mueble con puertas con un estante interno, sobre ruedas con trabas.</p><ul><li>Correderas telescópicas</li><li>Estante interno</li><li>Ruedas con trabas</li><li>Negro o gris</li></ul><div class="pp"><b>' + money(b.min) + '</b><small>Sale de fábrica ' + etaTxt + '</small></div><div class="hcta"><button class="btn b-wh" data-open="carro-14">Elegir color y accesorios</button><button class="btn ghost" data-add="carro-14">+ Sumar a mi pedido</button></div></div>'; }
 
   /* ===== Opiniones ===== */
-  $('ops').innerHTML = R.map(([id, t, n]) => { const p = byId(id); return '<figure class="op glass"><div class="st5" aria-label="5 estrellas">★★★★★</div><blockquote>“' + esc(t) + '”</blockquote><figcaption>' + (p ? '<img src="' + U(p.imgs[0]) + '" alt="" loading="lazy">' : '') + '<div><b>' + esc(n) + '</b><small>' + (p ? esc(short(p)) : '') + '</small></div></figcaption></figure>'; }).join('');
+  {
+    const GG = '<svg class="gg" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>', RF = '/fotos/resenas/';
+    $('ops').innerHTML = R.map((r, i) => '<figure class="op glass" data-r="' + i + '"><div class="ctop" hidden><img alt="Foto de ' + esc(r.n) + '"><span class="pc" hidden></span></div><div class="cin"><div class="oh"><span class="st5" aria-label="5 estrellas">★★★★★</span><span class="when">' + esc(r.w) + '</span>' + GG + '</div><blockquote>“' + esc(r.t) + '”</blockquote><figcaption><span class="av">' + esc(r.a) + '</span><div><b>' + esc(r.n) + '</b><small class="rs">Reseña en Google</small></div></figcaption></div></figure>').join('');
+    // fotos de clientes: se muestran solo las que existen en /fotos/resenas/
+    const ok = R.map(() => []);
+    const loadPh = () => R.forEach((r, i) => r.f.forEach((f, k) => { const im = new Image(); im.onload = () => { ok[i][k] = RF + f + '.webp'; const L = ok[i].filter(Boolean); const fig = $('ops').querySelector('[data-r="' + i + '"]'); fig.classList.add('wph'); const ct = fig.querySelector('.ctop'); ct.hidden = false; ct.querySelector('img').src = L[0]; const pc = ct.querySelector('.pc'); pc.hidden = L.length < 2; pc.textContent = '📷 ' + L.length; fig.querySelector('.rs').textContent = 'Reseña en Google · con fotos'; }; im.src = RF + f + '.webp'; }));
+    const goPh = () => setTimeout(loadPh, 1200); if (document.readyState === 'complete') goPh(); else addEventListener('load', goPh);
+    // foto en grande con su reseña
+    let rv = 0, rk = 0;
+    const show = () => { const L = ok[rv].filter(Boolean); if (!L.length) return; rk = (rk + L.length) % L.length; $('rvI').src = L[rk]; $('rvT').textContent = '“' + R[rv].t + '”'; $('rvN').textContent = R[rv].n; $('rvC').textContent = L.length > 1 ? (rk + 1) + ' de ' + L.length : ''; $('rvP').hidden = $('rvX2').hidden = L.length < 2; };
+    $('ops').addEventListener('click', (e) => { const c = e.target.closest('.ctop'); if (!c) return; rv = +c.closest('[data-r]').dataset.r; rk = 0; if (!ok[rv].filter(Boolean).length) return; show(); $('rvBox').hidden = false; document.body.classList.add('lock'); });
+    const cerrar = () => { $('rvBox').hidden = true; document.body.classList.remove('lock'); };
+    $('rvBox').addEventListener('click', (e) => { if (e.target === $('rvBox') || e.target.closest('.rvX')) cerrar(); });
+    $('rvP').onclick = (e) => { e.stopPropagation(); rk--; show(); }; $('rvX2').onclick = (e) => { e.stopPropagation(); rk++; show(); };
+    document.addEventListener('keydown', (e) => { if ($('rvBox').hidden) return; if (e.key === 'Escape') cerrar(); if (e.key === 'ArrowRight') { rk++; show(); } if (e.key === 'ArrowLeft') { rk--; show(); } });
+  }
 
   /* ===== Datos para Google ===== */
   { const ld = { '@context': 'https://schema.org', '@graph': [{ '@type': 'Organization', name: 'MerPro', url: 'https://www.merpro.com.ar/', address: { '@type': 'PostalAddress', addressLocality: 'Tacural', addressRegion: 'Santa Fe', addressCountry: 'AR' }, sameAs: ['https://www.instagram.com/merpro.ar/', 'https://www.instagram.com/merprostudio/', 'https://www.instagram.com/merproracing/'] }, { '@type': 'ItemList', itemListElement: P.map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Product', name: p.name, image: U(p.imgs[0]), brand: { '@type': 'Brand', name: BRANDS[brandOf(p)].name }, offers: { '@type': 'Offer', priceCurrency: 'ARS', price: p.min, availability: 'https://schema.org/MadeToOrder' } } })) }] };
