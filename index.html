@@ -1270,15 +1270,16 @@ footer .fbt{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px
 .rvA{position:absolute;top:50%;left:10px;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:22px;line-height:1;cursor:pointer}.rvA.r{left:auto;right:10px}.rvA[hidden]{display:none}
 .rvC{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(15,16,19,.7);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px}.rvC:empty{display:none}
 #ops.mq{display:flex!important;flex-direction:column;gap:14px;columns:auto!important;overflow:hidden!important;margin:0 -24px!important;padding:6px 0 14px!important;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
-#ops.mq .mrow{display:flex;align-items:flex-start;gap:14px;width:max-content;animation:mqr 70s linear infinite;will-change:transform}
+#ops.mq .mrow{display:flex;align-items:stretch;gap:14px;width:max-content;animation:mqr 55s linear infinite;will-change:transform}
 #ops.mq .mrow.rev{animation-direction:reverse;animation-duration:80s}
 #ops.mq:hover .mrow,#ops.mq.pause .mrow{animation-play-state:paused}
 #ops.mq .op{flex:0 0 340px!important;width:340px;margin:0!important;break-inside:auto}
 #ops.mq .op .ctop{aspect-ratio:16/10}
+#ops.mq .op{display:flex;flex-direction:column}#ops.mq .op .cin{flex:1;display:flex;flex-direction:column}#ops.mq .op:not(.wph) .cin{padding:0}#ops.mq .op blockquote{flex:1}#ops.mq .op figcaption{margin-top:auto}
 @keyframes mqr{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){#ops.mq{overflow-x:auto!important;-webkit-mask:none;mask:none}#ops.mq .mrow{animation:none}#ops.mq .mrow.rev{display:none}}
 @media (max-width:760px){
-  #ops.mq{margin:0 -16px!important;gap:10px}#ops.mq .op{flex-basis:280px!important;width:280px}#ops.mq .mrow{animation-duration:55s}#ops.mq .mrow.rev{animation-duration:62s}
+  #ops.mq{margin:0 -16px!important;gap:10px}#ops.mq .op{flex-basis:280px!important;width:280px}#ops.mq .mrow{animation-duration:45s}#ops.mq .mrow.rev{animation-duration:62s}
   .gsum{gap:10px;padding:14px}.gs-n b{font-size:26px}.gs-b{margin:4px 0 0;width:100%}.gs-b .gsb{flex:1;justify-content:center;height:40px;font-size:13px}
   .rvc{grid-template-columns:1fr;max-height:88vh}.rvim{min-height:0}.rvim img{max-height:55vh}.rvt{padding:18px}
 }
@@ -2094,7 +2095,7 @@ window.__MAIN = () => {
     const o1 = R.map((r, i) => i), o2 = o1.slice(3).concat(o1.slice(0, 3)).reverse();
     const fila = (o, cls) => '<div class="mrow' + cls + '">' + o.concat(o).map((i) => cardR(R[i], i)).join('') + '</div>';
     $('ops').classList.add('mq');
-    $('ops').innerHTML = fila(o1, '') + fila(o2, ' rev');
+    $('ops').innerHTML = fila(o1, '');
     $('ops').addEventListener('touchstart', () => $('ops').classList.add('pause'), { passive: true });
     $('ops').addEventListener('touchend', () => setTimeout(() => $('ops').classList.remove('pause'), 1800), { passive: true });
     // nota que cuenta hasta 4,5 cuando aparece
