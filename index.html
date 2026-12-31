@@ -20,7 +20,7 @@ var MEDICION = { pixel: '', ga: '' }; // pixel: solo números · ga: G-XXXXXXX
   if (m.ga) { var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + m.ga; document.head.appendChild(s); window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); }; gtag('js', new Date()); gtag('config', m.ga); }
 })(MEDICION);
 </script>
-<link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin><link rel="preload" as="image" href="/fotos/portada/studio/studio-1-barberias.webp" imagesrcset="/fotos/portada/studio/studio-1-barberias-960.webp 960w, /fotos/portada/studio/studio-1-barberias.webp 1920w" imagesizes="100vw" fetchpriority="high"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin><link rel="preload" as="image" href="https://www.merpro.com.ar/assets/carro-cod14-black-Dj0X-a7p.jpg" fetchpriority="high"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=block" rel="stylesheet">
 <style>
 :root{
@@ -1170,6 +1170,48 @@ body:has(#dr.on) .toast{visibility:hidden}
 
 /* barra de la tienda: queda en su lugar, no baja con la pantalla */
 .tools{position:relative!important;top:auto!important}
+
+/* barra del pedido: sin productos queda escondida del todo (también en iPhone) */
+.mbar:not(.on){visibility:hidden;pointer-events:none;translate:0 calc(40px + env(safe-area-inset-bottom));transition:transform .45s var(--ease),translate .45s var(--ease),opacity .3s,visibility 0s linear .45s}
+.mbar.on{visibility:visible}
+
+/* ===== Portada Studio: carro 360° sobre blanco ===== */
+.hs-white .hs-bg{background:#fff!important}.hs-white .hs-bg::after{display:none}
+.hs-white .hs-bg .hs-ph{display:none}
+.hs-white .hs-cap{display:none}
+.hs-white h1{color:var(--tx)}
+.hs-white .hs-tx p{color:var(--mut)}
+.hs-white .hs-pr small{color:var(--mut)}
+.hs-white .hs-pr b{color:var(--tx)}
+.hs-white .hs-ghost{border-color:rgba(15,16,19,.25);color:var(--tx)}
+.hs-white .hs-ghost:hover{background:var(--tx);color:#fff}
+.hs-white .hs-tx p.hs-eta{color:var(--mut)}.hs-white .hs-eta b{color:var(--tx)}
+.hs-white .hs-tx::after{color:rgba(15,16,19,.4)}
+.hs-white .btn.b-dk{background:linear-gradient(180deg,#FF8A2B,#FF6A00);color:#fff;box-shadow:0 14px 28px -14px rgba(255,106,0,.85)}
+.hs.lt .hs-nav{background:rgba(255,255,255,.88);border-top-color:var(--line)}
+.hs.lt .hs-tb{color:var(--mut)}.hs.lt .hs-tb.on{color:var(--tx)}
+.hs.lt .hs-tb+.hs-tb{border-left-color:var(--line)}
+.hs-360{position:absolute;z-index:2;right:24px;top:100px;bottom:96px;width:min(56%,740px);background:#fff}
+.hs-360 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .6s}
+.hs-360.ok iframe{opacity:1}
+.h3-ph{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .6s}
+.hs-360.ok .h3-ph{opacity:0;pointer-events:none}
+.h3-cols{position:absolute;z-index:3;right:12px;top:12px;display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px}
+.h3-cols button{width:40px;height:40px;border-radius:50%;border:2px solid transparent;background:none;display:grid;place-items:center;cursor:pointer}
+.h3-cols i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.h3-cols button[aria-pressed=true]{border-color:var(--ac)}
+.h3-tip{position:absolute;z-index:3;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:10px;background:var(--tx);color:#fff;font-size:14px;font-weight:600;padding:10px 16px;border-radius:999px;pointer-events:none;transition:opacity .4s}
+.h3-tip span{flex:none;width:12px;height:12px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 3px #fff;position:relative}
+.h3-tip span::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--ac);animation:h3p 1.8s ease-out infinite}
+@keyframes h3p{to{transform:scale(2.6);opacity:0}}
+.hs-360.used .h3-tip{opacity:0}
+@media (max-width:760px){
+  .hs-360{left:0;right:0;top:84px;bottom:auto;height:300px;width:auto}
+  .hs-white .hs-tx>p:not(.hs-eta){display:none}
+  .hs-white .hs-row .btn{flex:1 1 0}
+  .h3-tip{left:12px;right:auto;bottom:8px;font-size:13px;padding:8px 12px}
+}
+@media (prefers-reduced-motion:reduce){.h3-tip span::after{animation:none}}
 </style>
 </head>
 <body>
@@ -1188,8 +1230,7 @@ body:has(#dr.on) .toast{visibility:hidden}
 
 <main>
   <section class="hs" aria-label="Las 3 marcas de MerPro">
-<div class="hs-sl hs-studio on" data-p="carro-14"><div class="hs-bg"><img class="hs-ph on" srcset="/fotos/portada/studio/studio-1-barberias-960.webp 960w, /fotos/portada/studio/studio-1-barberias.webp 1920w" sizes="100vw" onerror="if(this.srcset)this.removeAttribute('srcset')" fetchpriority="high" src="/fotos/portada/studio/studio-1-barberias.webp" alt="" data-cap="Barberías"><img class="hs-ph" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/fotos/portada/studio/studio-2-detailing.webp" data-srcset="/fotos/portada/studio/studio-2-detailing-960.webp 960w, /fotos/portada/studio/studio-2-detailing.webp 1920w" sizes="100vw" onerror="if(this.srcset)this.removeAttribute('srcset')" alt="" decoding="async" data-cap="Detailing"><img class="hs-ph" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/fotos/portada/studio/studio-3-talleres.webp" data-srcset="/fotos/portada/studio/studio-3-talleres-960.webp 960w, /fotos/portada/studio/studio-3-talleres.webp 1920w" sizes="100vw" onerror="if(this.srcset)this.removeAttribute('srcset')" alt="" decoding="async" data-cap="Talleres"><img class="hs-ph" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/fotos/portada/studio/studio-4-estudios-de-tatuaje.webp" data-srcset="/fotos/portada/studio/studio-4-estudios-de-tatuaje-960.webp 960w, /fotos/portada/studio/studio-4-estudios-de-tatuaje.webp 1920w" sizes="100vw" onerror="if(this.srcset)this.removeAttribute('srcset')" alt="" decoding="async" data-cap="Estudios de tatuaje"><span class="hs-cap">Barberías</span></div>
-      <div class="hs-tx"><span class="hs-br">MerPro Studio</span><h1>El carro que<br><span class="gr">más sale.</span></h1><p>Carro 2 Cajoneras y 2 Puertas: correderas telescópicas, ruedas con trabas, negro o gris.</p>
+<div class="hs-sl hs-studio hs-white on" data-p="carro-14"><div class="hs-bg"><i class="hs-ph" data-cap=""></i><i class="hs-ph" data-cap=""></i><i class="hs-ph" data-cap=""></i></div><div class="hs-360" id="h360"><img class="h3-ph" src="https://www.merpro.com.ar/assets/carro-cod14-black-Dj0X-a7p.jpg" alt="Carro 2 Cajoneras y 2 Puertas negro" fetchpriority="high"><iframe id="h3f" title="Carro 2 Cajoneras y 2 Puertas en 360 grados. Tocá los puntos naranjas para abrir cajones y puertas" data-src="/carro360/index.html#solo-hs" tabindex="0"></iframe><div class="h3-cols" role="group" aria-label="Color del carro"><button type="button" data-c="n" aria-pressed="true" aria-label="Negro"><i style="background:#19191b"></i></button><button type="button" data-c="g" aria-pressed="false" aria-label="Gris"><i style="background:#8b8d91"></i></button></div><p class="h3-tip"><span></span>Tocá los puntos para abrirlo</p></div><div class="hs-tx"><span class="hs-br">MerPro Studio · Barberías</span><h1>El carro que<br><span class="gr">más sale.</span></h1><p>Carro 2 Cajoneras y 2 Puertas: correderas telescópicas, ruedas con trabas, negro o gris.</p>
         <div class="hs-pr"><small>Desde</small><b class="hs-price"></b></div>
         <div class="hs-row"><button type="button" class="btn b-dk" data-open="carro-14">Reservar mi lugar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="btn hs-ghost" data-gob="studio">Ver MerPro Studio</button></div>
         <p class="hs-eta">Si reservás hoy, sale de fábrica <b class="hs-etat"></b></p></div></div>
@@ -1667,7 +1708,7 @@ window.__MAIN = () => {
   { const SL = document.querySelectorAll('.hs-sl'), TB = document.querySelectorAll('.hs-tb'); let hk = 0, ht;
     SL.forEach((sl) => { const p = byId(sl.dataset.p); if (!p) return; 
       const e = sl.querySelector('.hs-etat'); if (e) e.textContent = etaTxt; });
-    const hgo = (i) => { hk = (i + SL.length) % SL.length; SL.forEach((s, j) => s.classList.toggle('on', j === hk)); HS.start(SL[hk], TB[hk]); TB.forEach((t, j) => { t.classList.remove('on'); if (j === hk) { void t.offsetWidth; t.classList.add('on'); } }); };
+    const hgo = (i) => { hk = (i + SL.length) % SL.length; SL.forEach((s, j) => s.classList.toggle('on', j === hk)); document.querySelector('.hs').classList.toggle('lt', SL[hk].classList.contains('hs-white')); HS.start(SL[hk], TB[hk]); TB.forEach((t, j) => { t.classList.remove('on'); if (j === hk) { void t.offsetWidth; t.classList.add('on'); } }); };
     /* Cada marca dura lo que tardan en pasar todas sus fotos: 4 s por foto si tiene 3 o más, 4,5 s si tiene 2. */
     const HS = { t: 0, left: 0, at: 0, paused: false, ph: [], k: 0, per: 0,
       start(sl, tb) { clearTimeout(this.t); const all = [...sl.querySelectorAll('.hs-ph')], off = sl._off || 0, n = Math.min(all.length, 4);
@@ -1687,7 +1728,7 @@ window.__MAIN = () => {
     const hsEl = document.querySelector('.hs');
     { let x0 = null; hsEl.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
       hsEl.addEventListener('touchend', (e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) hgo(hk + (dx < 0 ? 1 : -1)); }, { passive: true }); }
-    TB.forEach((t, j) => t.addEventListener('click', () => hgo(j))); hgo(0); window.__heroGo = () => hgo(hk); }
+    TB.forEach((t, j) => t.addEventListener('click', () => hgo(j))); window.__heroPause = () => HS.pause(); hgo(0); window.__heroGo = () => hgo(hk); }
 
   document.querySelectorAll('.bnPr').forEach((el) => { const p = byId(el.dataset.p); if (p) el.textContent = money(p.min); });
   /* Starlink aparte + cotizar envío por WhatsApp */
@@ -2277,6 +2318,24 @@ window.__MAIN = () => {
     var m = document.getElementById('mbar'), w = document.querySelector('.wfab-w');
     if (m) m.classList.toggle('fin', v); if (w) w.classList.toggle('fin', v);
   }, { rootMargin: '0px 0px -10% 0px' }).observe(fin);
+})();
+</script><script>
+/* Portada: carro 360° (se carga después de la página, para que no la demore) */
+(function () {
+  var box = document.getElementById('h360'), f = document.getElementById('h3f'); if (!box || !f) return;
+  function go() { if (!f.src) f.src = f.dataset.src; }
+  if (document.readyState === 'complete') setTimeout(go, 300); else addEventListener('load', function () { setTimeout(go, 300); });
+  addEventListener('message', function (e) {
+    if (e.source !== f.contentWindow || !e.data) return; var m = e.data.merpro360;
+    if (m === 'ready') box.classList.add('ok');
+    if (m && m !== 'ready') { box.classList.add('used'); if (window.__heroPause) window.__heroPause(); }
+  });
+  box.querySelector('.h3-cols').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-c]'); if (!b) return;
+    box.querySelectorAll('[data-c]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    if (f.contentWindow) f.contentWindow.postMessage({ c: b.dataset.c }, '*');
+    if (window.__heroPause) window.__heroPause(); box.classList.add('used');
+  });
 })();
 </script></body>
 </html>
