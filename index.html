@@ -1174,6 +1174,29 @@ body:has(#dr.on) .toast{visibility:hidden}
 /* barra del pedido: sin productos queda escondida del todo (también en iPhone) */
 .mbar:not(.on){visibility:hidden;pointer-events:none;translate:0 calc(40px + env(safe-area-inset-bottom));transition:transform .45s var(--ease),translate .45s var(--ease),opacity .3s,visibility 0s linear .45s}
 .mbar.on{visibility:visible}
+
+/* ===== Ficha: carro en 3D y en tu espacio (realidad aumentada) ===== */
+.smain .s3f{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;z-index:1;opacity:0;pointer-events:none;transition:opacity .45s}
+.smain.m3d .s3f.ok{opacity:1;pointer-events:auto}
+.smain.m3d{cursor:default}
+.smain.m3d .zoom,.smain.m3d .gtag{display:none}
+.s3d{position:absolute;left:14px;bottom:14px;z-index:3;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.s3d[hidden]{display:none}
+.s3sw{display:inline-flex;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:999px;padding:3px;box-shadow:0 6px 16px -10px rgba(0,0,0,.35)}
+.s3sw button{height:38px;min-width:56px;padding:0 14px;border-radius:999px;font-weight:700;font-size:14px;color:var(--mut);transition:background .2s,color .2s}
+.s3sw button[aria-pressed=true]{background:var(--tx);color:#fff}
+.s3ar{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;background:var(--og);color:#fff!important;font-weight:700;font-size:14px;text-decoration:none}
+.s3ar[hidden]{display:none}
+.s3ar svg{width:20px;height:20px}
+.smain .s3ar img{position:static!important;inset:auto;width:auto!important;height:42px!important;padding:0!important;mix-blend-mode:normal!important;filter:none!important;display:block}
+.s3tip{position:absolute;left:14px;top:14px;z-index:3;display:none;align-items:center;gap:10px;background:var(--tx);color:#fff;font-size:13px;font-weight:600;padding:9px 14px;border-radius:999px;pointer-events:none}
+.smain.m3d .s3f.ok~.s3tip:not(.used){display:inline-flex}
+.s3tip em{font-style:normal}
+.s3tip span{width:11px;height:11px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 3px #fff;position:relative;flex:none}
+.s3tip span::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--ac);animation:s3p 1.8s ease-out infinite}
+@keyframes s3p{to{transform:scale(2.6);opacity:0}}
+@media (max-width:720px){.s3tip em{display:none}.smain.m3d{height:min(380px,48dvh)}.s3d{left:10px;bottom:10px}.s3tip{left:10px;top:10px}}
+@media (prefers-reduced-motion:reduce){.s3tip span::after{animation:none}}
 </style>
 </head>
 <body>
@@ -1855,7 +1878,7 @@ window.__MAIN = () => {
     $('sSpecMl').innerHTML = $('sSpec').innerHTML; $('sDimM').innerHTML = $('sDim').innerHTML; $('sSpecM').hidden = !(p.spec && p.spec.length) && !p.dim; $('sSpecM').open = true;
     stkPaint(p, sm.v, sm.c);
     $('sFaq').hidden = true; $('sDoubt').setAttribute('aria-expanded', 'false'); $('sAdd').textContent = '+ Agregar otro producto al pedido'; $('sAdv').hidden = true;
-    sPaint(false);
+    sPaint(false); V3.open(p);
     $('ov').classList.add('on'); sheet.classList.add('on'); sheet.setAttribute('aria-hidden', 'false'); document.body.classList.add('lock');
     $('sInfo').scrollTop = 0; sheet.scrollTop = 0;
     setTimeout(() => $('sClose').focus({ preventScroll: true }), 60);
@@ -1899,13 +1922,65 @@ window.__MAIN = () => {
       $('sBuyP').textContent = (pr ? money(pr * m.q) : 'Consultar') + (xPending(m.x) ? ' +' : ''); }
     $('sAdvWa').href = $('sFaqWa').href = wa('Hola MerPro! Tengo una consulta sobre: ' + p.name + (p.v.length > 1 ? ' (' + p.v[m.v][0] + ')' : '') + (hasColor(p) ? ' en ' + COL[m.c].toLowerCase() : '') + (xs.length ? ' + ' + xs.join(', ') : '') + '.');
   }
+
+  /* ===== Ficha: carro en 3D (girar, abrir cajones y puertas) y realidad aumentada ===== */
+  const V3 = (() => {
+    const ONLY = ['carro-14'], BASE = '/merpro-carro360/carro360/', box = $('sMain');
+    const AR_IMG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22176%22%20height%3D%2242%22%20viewBox%3D%220%200%20176%2042%22%3E%3Crect%20width%3D%22176%22%20height%3D%2242%22%20rx%3D%2221%22%20fill%3D%22%23FF6A00%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.9%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20transform%3D%22translate%2813%209%29%22%3E%3Cpath%20d%3D%22M12%206.5l6%203.3v6.6l-6%203.3-6-3.3V9.8zM6%209.8l6%203.4%206-3.4M12%2013.2v6.5M1%206V2.5A1.5%201.5%200%200%201%202.5%201H6M18%201h3.5A1.5%201.5%200%200%201%2023%202.5V6M23%2018v3.5a1.5%201.5%200%200%201-1.5%201.5H18M6%2023H2.5A1.5%201.5%200%200%201%201%2021.5V18%22/%3E%3C/g%3E%3Ctext%20x%3D%2244%22%20y%3D%2226.5%22%20font-family%3D%22-apple-system%2CInter%2CArial%2Csans-serif%22%20font-size%3D%2214.5%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%3EVer%20en%20tu%20espacio%3C/text%3E%3C/svg%3E';
+    const ios = (() => { try { return document.createElement('a').relList.supports('ar'); } catch (e) { return false; } })(), droid = /android/i.test(navigator.userAgent);
+    const ui = document.createElement('div'); ui.className = 's3d'; ui.hidden = true;
+    ui.innerHTML = '<div class="s3sw" role="group" aria-label="Vista del producto"><button type="button" data-m="foto" aria-pressed="false">Foto</button><button type="button" data-m="3d" aria-pressed="true">3D</button></div>' +
+      (ios ? '<a class="s3ar" rel="ar" hidden><img alt="Ver en tu espacio" src="' + AR_IMG + '"></a>' : '<a class="s3ar" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 7.5l6 3.3v6.6l-6 3.3-6-3.3v-6.6zM6 10.8l6 3.4 6-3.4M12 14.2v6.5M3 7V4a1 1 0 0 1 1-1h3M17 3h3a1 1 0 0 1 1 1v3M21 17v3a1 1 0 0 1-1 1h-3M7 21H4a1 1 0 0 1-1-1v-3"/></svg>Ver en tu espacio</a>');
+    const tip = document.createElement('p'); tip.className = 's3tip'; tip.innerHTML = '<span></span>Tocá los puntos para abrirlo<em> · arrastrá para girar</em>';
+    box.appendChild(ui);
+    const ar = ui.querySelector('.s3ar');
+    let f = null, ready = false, on = false, cur = false, vcol = 'n', vs = { r: 0, l: 0 }, quiet = false;
+    const send = (m) => { if (f && ready && f.contentWindow) f.contentWindow.postMessage(m, '*'); };
+    const wantSec = () => !!(sm && sm.x.includes('secador'));
+    const arLink = () => {
+      const n = 'carro-' + (sm && sm.c ? 'gris' : 'negro') + (vs.r && vs.l ? '-secador-ambos' : vs.r ? '-secador-derecha' : vs.l ? '-secador-izquierda' : (wantSec() ? '-secador-derecha' : ''));
+      const u = (e) => location.origin + BASE + 'ar/' + n + e;
+      ar.hidden = !(ios || droid) || location.protocol !== 'https:';
+      ar.href = ios ? u('.usdz') + '#allowsContentScaling=0' : 'intent://arvr.google.com/scene-viewer/1.0?file=' + encodeURIComponent(u('.glb')) + '&mode=ar_preferred&resizable=false&title=' + encodeURIComponent(sp ? sp.name : 'Carro MerPro') + '#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;end;';
+    };
+    // deja el carro 3D igual que lo elegido en la ficha (color y soporte para secador)
+    const match = () => {
+      if (!ready || !sm) return;
+      const c = sm.c ? 'g' : 'n'; if (c !== vcol) { vcol = c; send({ c }); }
+      if (wantSec() && !vs.r && !vs.l) { vs.r = 1; send({ acc: 'r' }); }
+      if (!wantSec()) ['r', 'l'].forEach((k) => { if (vs[k]) { vs[k] = 0; send({ acc: k }); } });
+      arLink();
+    };
+    const load = () => {
+      if (f) return;
+      f = document.createElement('iframe'); f.className = 's3f'; f.title = 'Carro en 3D. Tocá los puntos naranjas para abrir cajones y puertas, y arrastrá para girarlo';
+      f.src = BASE + 'index.html#solo-hs'; f.allow = 'xr-spatial-tracking';
+      box.insertBefore(f, ui); box.insertBefore(tip, ui);
+    };
+    addEventListener('message', (e) => {
+      if (!f || e.source !== f.contentWindow || !e.data) return; const k = e.data.merpro360;
+      if (k === 'ready') { ready = true; f.classList.add('ok'); match(); return; }
+      if (k) tip.classList.add('used');
+      if (k === 'r' || k === 'l') { // el cliente tocó el punto del secador en el carro: se suma o se quita en la ficha
+        vs[k] = e.data.on ? 1 : 0; const want = !!(vs.r || vs.l);
+        if (want !== wantSec()) { const b = sheet.querySelector('[data-x="secador"]'); if (b) { quiet = true; b.click(); quiet = false; } }
+        arLink();
+      }
+    });
+    const mode = (m) => { on = m === '3d'; box.classList.toggle('m3d', on); ui.querySelectorAll('[data-m]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === m)); if (on) load(); };
+    ui.addEventListener('click', (e) => { e.stopPropagation(); const b = e.target.closest('[data-m]'); if (b) mode(b.dataset.m); if (e.target.closest('.s3ar')) track('ver_en_tu_espacio', { producto: sp && sp.id }); });
+    return {
+      open(p) { cur = ONLY.includes(p.id); ui.hidden = !cur; if (!cur) { box.classList.remove('m3d'); on = false; return; } mode('3d'); match(); arLink(); },
+      sync(b) { if (!cur) return; if (b.dataset.g != null) { mode('foto'); return; } if (quiet) { arLink(); return; } match(); }
+    };
+  })();
   sheet.addEventListener('click', (e) => {
     if (!sp) return; const m = sm, b = e.target.closest('[data-v],[data-c],[data-x],[data-g]'); if (!b) return;
     if (b.dataset.v != null) { m.v = +b.dataset.v; m.img = null; }
     else if (b.dataset.c != null) { m.c = +b.dataset.c; if (m.img !== 'sec' && m.img !== 'wood') m.img = null; }
     else if (b.dataset.x) { const k = b.dataset.x, had = m.x.includes(k); m.x = toggleX(sp, m.x, k); m.img = k === 'secador' ? (had ? null : 'sec') : (k === 'tapa' ? (had ? null : 'wood') : 'wood'); }
     else if (b.dataset.g != null) m.img = /^\d+$/.test(b.dataset.g) ? +b.dataset.g : b.dataset.g;
-    sPaint(true);
+    sPaint(true); V3.sync(b);
   });
   $('qm').onclick = () => { sm.q = Math.max(1, sm.q - 1); sPaint(false); };
   $('qp').onclick = () => { sm.q = Math.min(20, sm.q + 1); sPaint(false); };
