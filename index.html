@@ -1487,7 +1487,7 @@ window.__MAIN = () => {
   const P = [
     { id:'carro-17', cat:'carros', name:'Carro 5 Cajones Grande', imgs:['carro-cod17-B7wvrMGO.jpg','carro-cod17-2-CDekEHDj.jpg'], colors:true, spec:CARRO, dim:'80 × 40 × 90 cm', v:[['Carro 5 Cajones Grande','$627.000']], top:2 },
     { id:'carro-18', cat:'carros', name:'Carro 5 Cajones Chico', imgs:[C18_BLACK,C18_GRAY], colors:true, spec:CARRO, dim:'60 × 40 × 90 cm', v:[['Carro 5 Cajones Chico','$518.000']] },
-    { id:'carro-09', cat:'carros', name:'Carro 1 Cajonera y 2 Estantes', imgs:['carro-cod09-black-B7ryIP4s.jpg','carro-cod09-gray-BwVm01yE.jpg'], colors:true, spec:CARRO, dim:'80 × 40 × 90 cm', v:[['Carro 1 Cajonera y 2 Estantes','$339.000']], top:4 },
+    { id:'carro-09', cat:'carros', name:'Carro 1 Cajonera y 2 Estantes', imgs:['carro-cod09-black-B7ryIP4s.jpg','carro-cod09-gray-BwVm01yE.jpg'], colors:true, spec:CARRO.filter((t) => !/secador/i.test(t)), dim:'80 × 40 × 90 cm', v:[['Carro 1 Cajonera y 2 Estantes','$339.000']], top:4 },
     { id:'carro-10', cat:'carros', name:'Carro 2 Cajoneras y 2 Estantes', imgs:['carro-cod10-2cajones-2estantes-black-o2zFhVRy.jpg','carro-cod10-2cajones-2estantes-gray-0YHu05xB.jpg'], colors:true, spec:CARRO, dim:'80 × 40 × 90 cm', v:[['Carro 2 Cajoneras y 2 Estantes','$353.000']] },
     { id:'carro-12', cat:'carros', name:'Carro 2 Cajoneras y 2 Estantes con Tapa de Madera', imgs:['carro-cod11-2cajones-madera-black-CGHIXW8P.jpg','carro-cod11-2cajones-madera-gray-C9CG9OwK.jpg'], colors:true, spec:CARRO, dim:'80 × 40 × 90 cm', v:[['Carro 2 Cajoneras, Tapa Madera','$366.000']] },
     { id:'carro-11', cat:'carros', name:'Carro 1 Cajón y 2 Estantes, Tapa de Madera', imgs:['carro-cod12-B58jLWsR.jpg','carro-cod12-2-CRD9RUYW.jpg'], colors:true, spec:CARRO, dim:'80 × 40 × 90 cm', v:[['Carro 1 Cajón, Tapa Madera','$348.000']] },
@@ -1579,7 +1579,8 @@ window.__MAIN = () => {
     return x;
   }
   const NO_X = ['carro-16'];
-  const extrasFor = (p) => p.cat !== 'carros' || NO_X.includes(p.id) ? [] : ['secador'].concat(hasWoodTop(p) ? [] : ['tapa']);
+  const NO_SEC = ['carro-09']; // el manillar de arriba no deja poner el soporte para secador
+  const extrasFor = (p) => p.cat !== 'carros' || NO_X.includes(p.id) ? [] : (NO_SEC.includes(p.id) ? [] : ['secador']).concat(hasWoodTop(p) ? [] : ['tapa']);
   const xPrice = (x) => (x || []).reduce((s, k) => s + (EXTRAS[k].price || 0), 0);
   const xNames = (x) => { x = x || []; const w = x.find((k) => WOODS.includes(k)); return x.filter((k) => !WOODS.includes(k)).map((k) => k === 'tapa' && w ? 'tapa de ' + EXTRAS[w].name : EXTRAS[k].name.toLowerCase()).concat(w && !x.includes('tapa') ? [EXTRAS[w].name] : []); };
   const xPending = (x) => (x || []).some((k) => EXTRAS[k].price == null);
@@ -1986,13 +1987,14 @@ window.__MAIN = () => {
     const tip = document.createElement('p'); tip.className = 's3tip'; tip.setAttribute('aria-live', 'polite'); tip.innerHTML = '<span></span><b></b>';
     box.appendChild(ui);
     const ar = ui.querySelector('.s3ar'), b3 = ui.querySelector('[data-m="3d"]');
-    const SEC_OK = ['carro-14','carro-17','carro-18','carro-09','carro-10','carro-12','carro-11','carro-13','carro-15'];
+    const SEC_OK = ['carro-14','carro-17','carro-18','carro-10','carro-12','carro-11','carro-13','carro-15'];
     const ACT = { cajones: 'Tocá un cajón para abrirlo', puertas: 'Tocá la puerta para abrirla', subir: 'Tocalo para subirlo', plegar: 'Tocalo para plegarlo', regular: 'Tocalo para regularlo', balde: 'Tocalo para volcar el balde', rebatir: 'Tocalo para rebatirlo', apilar: 'Tocalo para separar las piezas' };
     let f = null, loaded = false, failed = false, shown = null, id = null, on = false, acts = [], tq = 0, tH = 0, tT = 0, wait = 0;
     const gris = () => !!(sm && sm.c) && conColor(id);
     const wantSec = () => !!(sm && sm.x.includes('secador'));
     const post = (m) => { if (f && loaded && f.contentWindow) f.contentWindow.postMessage(Object.assign({ merpro: 1 }, m), '*'); };
-    const send = () => post({ id, c: gris() ? 'gris' : 'negro', sec: wantSec(), pause: !on });
+    const tapa = () => (sp && needsWood(sp, sm && sm.x)) ? (woodOf(sm.x) === 'mOscura' ? 'oscura' : 'clara') : null; // madera elegida, o null si no lleva
+    const send = () => post({ id, c: gris() ? 'gris' : 'negro', sec: wantSec(), tapa: tapa(), pause: !on });
     const arLink = () => {
       const u = (e) => location.origin + BASE + 'ar/' + id + '-' + (gris() ? 'gris' : 'negro') + e;
       ar.hidden = !on || !id || !(ios || droid) || location.protocol !== 'https:';
@@ -2003,6 +2005,7 @@ window.__MAIN = () => {
     const frases = () => {
       const l = acts.map((g) => ACT[g]).filter(Boolean);
       if (SEC_OK.includes(id) && !wantSec()) l.push('Sumá el soporte para secador abajo');
+      if (sp && extrasFor(sp).includes('tapa') && !tapa()) l.push('Sumá la tapa de madera abajo');
       l.push('Arrastrá para girarlo');
       return [...new Set(l)];
     };
