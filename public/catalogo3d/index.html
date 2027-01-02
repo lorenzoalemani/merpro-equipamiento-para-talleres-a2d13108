@@ -128,7 +128,7 @@ async function show(id){const my=++token,p=P.find(x=>x.id===id);$('n').textConte
   for(const b of document.querySelectorAll('.g button')){const on=b.dataset.i===id;b.setAttribute('aria-current',on);if(on&&!solo)b.scrollIntoView({block:'nearest',inline:'center',behavior:calm?'auto':'smooth'})}
   const w=setTimeout(()=>{if(my===token)$('ms').textContent='Cargando…'},350);
   try{const o=await get(id);if(my!==token)return;if(cur)sc.remove(cur.root);cur=o;for(const k in spr)delete spr[k];for(const k in want)delete want[k];for(const g of gr()){spr[g]={v:0,s:0};want[g]=0}
-    cur.root.position.set(-o.piv.x,0,-o.piv.z);const h=new T.Group();h.add(cur.root);cur.root=h;cache.set(id,Promise.resolve(cur));sc.add(h);yaw=AZ[id]??.58;vel=0;tilt=0;zoom=zq=1;$('t').style.opacity=1;fade=calm?1:0;intro=calm?0:1;mix=0;demo0=1+2.6*gr().length;demo=calm?null:{t:0};$('ms').textContent='';light();pose();secOn(sec);ui();dirty=true;try{parent!==window&&parent.postMessage({merpro3d:'shown',id,g:gr()},'*')}catch(_){}
+    cur.root.position.set(-o.piv.x,0,-o.piv.z);const h=new T.Group();h.add(cur.root);cur.root=h;cache.set(id,Promise.resolve(cur));sc.add(h);yaw=AZ[id]??.58;vel=0;tilt=0;zoom=zq=1;$('t').style.opacity=1;fade=calm?1:0;intro=calm?0:1;mix=0;demo0=1+2.6*gr().length;demo=calm?null:{t:0};$('ms').textContent='';light();pose();secOn(sec);woodOn(tapaW);ui();dirty=true;try{parent!==window&&parent.postMessage({merpro3d:'shown',id,g:gr()},'*')}catch(_){}
     const i=P.indexOf(p);setTimeout(()=>{for(const d of[1,-1])P[i+d]&&my===token&&get(P[i+d].id).catch(()=>{})},1200);if(cache.size>12)for(const[k,v]of cache){if(cache.size<=9)break;if(k!==id&&Math.abs(P.findIndex(x=>x.id===k)-i)>1){cache.delete(k);v.then(free).catch(()=>{})}}
   }catch(e){console.error(e);if(my===token)$('ms').textContent='No se pudo cargar este producto. Elegilo de nuevo.'}finally{clearTimeout(w)}}
 const free=o=>o.root.traverse(m=>{if(m.isMesh){m.geometry.dispose();m.material.aoMap?.dispose();m.material.dispose()}});
@@ -177,7 +177,7 @@ cv.addEventListener('pointercancel',e=>{suelta(e);drag=null;vel=0});
 cv.addEventListener('keydown',e=>{const s={ArrowLeft:-1,ArrowRight:1}[e.key];if(s){e.preventDefault();intro=0;vel+=s*.6}else if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!$('mv').hidden)$('mv').click()}});
 
 // ---------- soporte para secador de pelo (accesorio de algunos carros) ----------
-const SECOK=['carro-14','carro-17','carro-18','carro-09','carro-10','carro-12','carro-11','carro-13','carro-15'];
+const SECOK=['carro-14','carro-17','carro-18','carro-10','carro-12','carro-11','carro-13','carro-15'];
 let sec=false,goy=null;
 let SECG=null;
 function secadorGeo(){return SECG??=fetch('m/secador.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(j=>{
@@ -187,18 +187,34 @@ function secadorGeo(){return SECG??=fetch('m/secador.json').then(r=>{if(!r.ok)th
   g.addGroup(0,j.b,0);g.addGroup(j.b,ix.length-j.b,1);g.computeBoundingSphere();return g}).catch(e=>{SECG=null;throw e})}
 const SECM=()=>material({name:'pintura',color:new T.Color(),aoMap:null});
 let SECP=null;
+// dónde va pegado el soporte en cada carro: costado de la chapa (sin la tapa que sobresale) y frente, medidos sobre los modelos
+const SECPOS={'carro-14':[.3538,.217],'carro-17':[.3538,.217],'carro-18':[.3038,.217],'carro-10':[.3538,.217],'carro-12':[.3538,.217],'carro-11':[.3538,.214],'carro-13':[.3538,.2056],'carro-15':[.3538,.2056]};
 function secOn(v){sec=!!v;if(!cur)return;const c=cur,ok=sec&&SECOK.includes(c.p.id);
   if(ok&&!c.sec&&!c.secL){c.secL=1;secadorGeo().then(g=>{const pm=SECM();SECP??=new T.MeshPhysicalMaterial({color:0x17171a,roughness:.42,metalness:0,clearcoat:.35,clearcoatRoughness:.4,envMapIntensity:.7});
-      const m=new T.Mesh(g,[pm,SECP]);m.castShadow=m.receiveShadow=true;const a=c.a;m.position.set(a.max.x,a.max.y,a.max.z);c.base.add(m);c.sec=m;c.paint.push(pm);paint();
+      const m=new T.Mesh(g,[pm,SECP]);m.castShadow=m.receiveShadow=true;const a=c.a;const L=SECPOS[c.p.id]||[a.max.x,a.max.z];m.position.set(L[0],a.max.y,L[1]);c.base.add(m);c.sec=m;c.paint.push(pm);paint();
       m.visible=sec&&cur===c;fino.n=0;dirty=true}).catch(()=>{c.secL=0})}
   if(c.sec)c.sec.visible=ok;fino.n=0;dirty=true}
 // órdenes de la web: producto, color y secador
 let pausa=false,corre=true;
 addEventListener('message',e=>{const d=e.data||{};if(!d.merpro)return;if('pause' in d){pausa=!!d.pause;if(!pausa&&!corre){corre=true;t0=performance.now();dirty=true;requestAnimationFrame(tick)}if(!d.id)return}if(d.c==='negro'||d.c==='gris'){col=d.c;ui()}
+  if('tapa' in d&&(d.tapa||null)!==tapaW)woodOn(d.tapa);
   if('sec' in d&&d.sec!==sec){const was=sec;secOn(d.sec);if(d.sec&&!was&&cur&&SECOK.includes(cur.p.id)&&!d.id){demo=null;const k=-.95;goy=yaw+(((k-yaw)%(Math.PI*2))+Math.PI*3)%(Math.PI*2)-Math.PI}}
   if(d.id&&P.some(p=>p.id===d.id)&&(!cur||cur.p.id!==d.id))show(d.id)});
+// ---------- tapa de madera: en los carros con madera cambia el tono; en los demás se apoya arriba ----------
+let tapaW=null;
+function woodOn(w){tapaW=w||null;if(!cur)return;const c=cur;
+  if(!c.wood){c.wood=[];c.base.traverse(m=>{if(m.isMesh&&/^(bambu|nogal)$/.test(m.material.name))c.wood.push([m,m.material])})}
+  if(c.wood.length){if(!w){c.wood.forEach(([m,o])=>m.material=o);fino.n=0;dirty=true;return}
+    get('tapa-'+w).then(t=>{if(cur!==c||tapaW!==w)return;let wm;t.root.traverse(m=>{if(!wm&&m.isMesh&&!m.material.isShaderMaterial)wm=m.material});if(wm)c.wood.forEach(([m])=>m.material=wm);dirty=true}).catch(()=>{});return}
+  c.tapas??={};for(const k in c.tapas)c.tapas[k].visible=false;
+  if(!w||!/^carro-/.test(c.p.id)){dirty=true;return}
+  if(c.tapas[w]){c.tapas[w].visible=true;dirty=true;return}
+  get('tapa-'+w).then(t=>{if(c.tapas[w])return;const g=t.root.clone(true),fuera=[];g.traverse(m=>{if(m.isMesh&&m.material.isShaderMaterial)fuera.push(m)});fuera.forEach(m=>m.parent.remove(m));
+    const ta=t.a,a=c.a,sx=(a.max.x-a.min.x)/(ta.max.x-ta.min.x),sz=(a.max.z-a.min.z)/(ta.max.z-ta.min.z);
+    g.scale.set(sx,1,sz);g.position.set((a.min.x+a.max.x)/2-(ta.min.x+ta.max.x)/2*sx,a.max.y-ta.min.y,(a.min.z+a.max.z)/2-(ta.min.z+ta.max.z)/2*sz);
+    g.traverse(m=>{if(m.isMesh){m.castShadow=m.receiveShadow=true}});c.base.add(g);c.tapas[w]=g;g.visible=cur===c&&tapaW===w;dirty=true}).catch(()=>{})}
 let solo=false;
-function route(){let h=location.hash.slice(1);const fi=/-ficha(?=-|$)/.test(h);solo=fi||/-solo(?=-|$)/.test(h);col=/-gris(?=-|$)/.test(h)?'gris':'negro';sec=/-sec(?=-|$)/.test(h);h=h.replace(/-(solo|ficha|gris|sec)(?=-|$)/g,'');document.body.classList.toggle('solo',solo);document.body.classList.toggle('ficha',fi);const id=P.some(p=>p.id===h)?h:P[0].id;if(rd){size();if(!cur||cur.p.id!==id)show(id);else dirty=true}return id}
+function route(){let h=location.hash.slice(1);const fi=/-ficha(?=-|$)/.test(h);solo=fi||/-solo(?=-|$)/.test(h);col=/-gris(?=-|$)/.test(h)?'gris':'negro';sec=/-sec(?=-|$)/.test(h);tapaW=/-clara(?=-|$)/.test(h)?'clara':/-oscura(?=-|$)/.test(h)?'oscura':null;h=h.replace(/-(solo|ficha|gris|sec|clara|oscura)(?=-|$)/g,'');document.body.classList.toggle('solo',solo);document.body.classList.toggle('ficha',fi);const id=P.some(p=>p.id===h)?h:P[0].id;if(rd){size();if(!cur||cur.p.id!==id)show(id);else dirty=true}return id}
 $('l').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i;show(i);try{history.replaceState(null,'','#'+i)}catch{}};
 addEventListener('hashchange',route);
 try{init();route()}catch(e){console.error(e);$('ms').textContent='Este navegador no puede mostrar los productos en 3D. Probá con uno más nuevo.'}
