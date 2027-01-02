@@ -1579,8 +1579,8 @@ window.__MAIN = () => {
     return x;
   }
   const NO_X = ['carro-16'];
-  const NO_SEC = ['carro-09']; // el manillar de arriba no deja poner el soporte para secador
-  const extrasFor = (p) => p.cat !== 'carros' || NO_X.includes(p.id) ? [] : (NO_SEC.includes(p.id) ? [] : ['secador']).concat(hasWoodTop(p) ? [] : ['tapa']);
+  const NO_SEC = ['carro-09'], NO_TAPA = ['carro-09']; // el manillar de arriba no deja poner el soporte para secador ni la tapa de madera
+  const extrasFor = (p) => p.cat !== 'carros' || NO_X.includes(p.id) ? [] : (NO_SEC.includes(p.id) ? [] : ['secador']).concat(hasWoodTop(p) || NO_TAPA.includes(p.id) ? [] : ['tapa']);
   const xPrice = (x) => (x || []).reduce((s, k) => s + (EXTRAS[k].price || 0), 0);
   const xNames = (x) => { x = x || []; const w = x.find((k) => WOODS.includes(k)); return x.filter((k) => !WOODS.includes(k)).map((k) => k === 'tapa' && w ? 'tapa de ' + EXTRAS[w].name : EXTRAS[k].name.toLowerCase()).concat(w && !x.includes('tapa') ? [EXTRAS[w].name] : []); };
   const xPending = (x) => (x || []).some((k) => EXTRAS[k].price == null);
