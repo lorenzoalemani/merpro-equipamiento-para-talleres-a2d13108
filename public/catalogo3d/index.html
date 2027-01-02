@@ -203,13 +203,13 @@ addEventListener('message',e=>{const d=e.data||{};if(!d.merpro)return;if('pause'
 // ---------- tapa de madera: en los carros con madera cambia el tono; en los demás se apoya arriba ----------
 let tapaW=null;
 // tapa apoyada sobre la chapa de arriba, con el mismo vuelo que la tapa original (1,8 cm a los costados y 2,2 cm adelante y atrás): centro x, ancho, centro z, fondo, altura
-const TAPA={'carro-09':[0,.744,0,.444,.9],'carro-10':[0,.744,0,.444,.9],'carro-13':[0,.744,0,.444,.9],'carro-14':[0,.744,0,.444,.9],'carro-15':[0,.744,0,.444,.9],'carro-17':[0,.744,0,.444,.9],'carro-18':[0,.644,0,.444,.9],'carro-2e':[0,1.394,.008,.49,.9]};
+const TAPA={'carro-10':[0,.744,0,.444,.9],'carro-13':[0,.744,0,.444,.9],'carro-14':[0,.744,0,.444,.9],'carro-15':[0,.744,0,.444,.9],'carro-17':[0,.744,0,.444,.9],'carro-18':[0,.644,0,.444,.9],'carro-2e':[0,1.394,.008,.49,.9]};
 function woodOn(w){tapaW=w||null;if(!cur)return;const c=cur;
   if(!c.wood){c.wood=[];c.base.traverse(m=>{if(m.isMesh&&/^(bambu|nogal)$/.test(m.material.name))c.wood.push([m,m.material])})}
   if(c.wood.length){if(!w){c.wood.forEach(([m,o])=>m.material=o);fino.n=0;dirty=true;return}
     get('tapa-'+w).then(t=>{if(cur!==c||tapaW!==w)return;let wm;t.root.traverse(m=>{if(!wm&&m.isMesh&&!m.material.isShaderMaterial)wm=m.material});if(wm)c.wood.forEach(([m])=>m.material=wm);dirty=true}).catch(()=>{});return}
   c.tapas??={};for(const k in c.tapas)c.tapas[k].visible=false;
-  if(!w||!/^carro-/.test(c.p.id)){dirty=true;return}
+  if(!w||!TAPA[c.p.id]){dirty=true;return}
   if(c.tapas[w]){c.tapas[w].visible=true;dirty=true;return}
   get('tapa-'+w).then(t=>{if(c.tapas[w])return;const g=t.root.clone(true),fuera=[];g.traverse(m=>{if(m.isMesh&&m.material.isShaderMaterial)fuera.push(m)});fuera.forEach(m=>m.parent.remove(m));
     const ta=t.a,a=c.a,q=TAPA[c.p.id]||[(a.min.x+a.max.x)/2,a.max.x-a.min.x,(a.min.z+a.max.z)/2,a.max.z-a.min.z,a.max.y],sx=q[1]/(ta.max.x-ta.min.x),sz=q[3]/(ta.max.z-ta.min.z);
