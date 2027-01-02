@@ -202,6 +202,8 @@ addEventListener('message',e=>{const d=e.data||{};if(!d.merpro)return;if('pause'
   if(d.id&&P.some(p=>p.id===d.id)&&(!cur||cur.p.id!==d.id))show(d.id)});
 // ---------- tapa de madera: en los carros con madera cambia el tono; en los demás se apoya arriba ----------
 let tapaW=null;
+// tapa apoyada sobre la chapa de arriba, con el mismo vuelo que la tapa original (1,8 cm a los costados y 2,2 cm adelante y atrás): centro x, ancho, centro z, fondo, altura
+const TAPA={'carro-09':[0,.744,0,.444,.9],'carro-10':[0,.744,0,.444,.9],'carro-13':[0,.744,0,.444,.9],'carro-14':[0,.744,0,.444,.9],'carro-15':[0,.744,0,.444,.9],'carro-17':[0,.744,0,.444,.9],'carro-18':[0,.644,0,.444,.9],'carro-2e':[0,1.394,.008,.49,.9]};
 function woodOn(w){tapaW=w||null;if(!cur)return;const c=cur;
   if(!c.wood){c.wood=[];c.base.traverse(m=>{if(m.isMesh&&/^(bambu|nogal)$/.test(m.material.name))c.wood.push([m,m.material])})}
   if(c.wood.length){if(!w){c.wood.forEach(([m,o])=>m.material=o);fino.n=0;dirty=true;return}
@@ -210,8 +212,8 @@ function woodOn(w){tapaW=w||null;if(!cur)return;const c=cur;
   if(!w||!/^carro-/.test(c.p.id)){dirty=true;return}
   if(c.tapas[w]){c.tapas[w].visible=true;dirty=true;return}
   get('tapa-'+w).then(t=>{if(c.tapas[w])return;const g=t.root.clone(true),fuera=[];g.traverse(m=>{if(m.isMesh&&m.material.isShaderMaterial)fuera.push(m)});fuera.forEach(m=>m.parent.remove(m));
-    const ta=t.a,a=c.a,sx=(a.max.x-a.min.x)/(ta.max.x-ta.min.x),sz=(a.max.z-a.min.z)/(ta.max.z-ta.min.z);
-    g.scale.set(sx,1,sz);g.position.set((a.min.x+a.max.x)/2-(ta.min.x+ta.max.x)/2*sx,a.max.y-ta.min.y,(a.min.z+a.max.z)/2-(ta.min.z+ta.max.z)/2*sz);
+    const ta=t.a,a=c.a,q=TAPA[c.p.id]||[(a.min.x+a.max.x)/2,a.max.x-a.min.x,(a.min.z+a.max.z)/2,a.max.z-a.min.z,a.max.y],sx=q[1]/(ta.max.x-ta.min.x),sz=q[3]/(ta.max.z-ta.min.z);
+    g.scale.set(sx,1,sz);g.position.set(q[0]-(ta.min.x+ta.max.x)/2*sx,q[4]-ta.min.y,q[2]-(ta.min.z+ta.max.z)/2*sz);
     g.traverse(m=>{if(m.isMesh){m.castShadow=m.receiveShadow=true}});c.base.add(g);c.tapas[w]=g;g.visible=cur===c&&tapaW===w;dirty=true}).catch(()=>{})}
 let solo=false;
 function route(){let h=location.hash.slice(1);const fi=/-ficha(?=-|$)/.test(h);solo=fi||/-solo(?=-|$)/.test(h);col=/-gris(?=-|$)/.test(h)?'gris':'negro';sec=/-sec(?=-|$)/.test(h);tapaW=/-clara(?=-|$)/.test(h)?'clara':/-oscura(?=-|$)/.test(h)?'oscura':null;h=h.replace(/-(solo|ficha|gris|sec|clara|oscura)(?=-|$)/g,'');document.body.classList.toggle('solo',solo);document.body.classList.toggle('ficha',fi);const id=P.some(p=>p.id===h)?h:P[0].id;if(rd){size();if(!cur||cur.p.id!==id)show(id);else dirty=true}return id}
