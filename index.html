@@ -1204,6 +1204,22 @@ body:has(#dr.on) .toast{visibility:hidden}
 /* "Mi pedido" aparece recién cuando hay algo en el pedido */
 /* la franja naranja de arriba queda por encima de la portada: el texto se ve entero y centrado */
 .top{position:relative;z-index:61}
+.s3tip,.s3tip:not(.used){display:inline-flex!important;opacity:0;transform:translateY(-4px);transition:opacity .35s,transform .35s}
+.smain:not(.m3d) .s3tip{visibility:hidden}
+.s3tip.vis{opacity:1;transform:none}
+.smain.l3d::after{content:"Cargando 3D…";position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:2;background:rgba(255,255,255,.94);border:1px solid var(--line);padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700;color:var(--tx)}
+/* ¿Qué querés equipar? · bento: Studio grande y las otras dos al costado (computadora) */
+@media (min-width:761px){
+  .brands{grid-template-columns:1.25fr 1fr!important;grid-template-rows:260px 260px;grid-auto-flow:row!important;gap:16px!important}
+  .brand.bph{height:auto!important;border-radius:26px}
+  .brand.bph:first-child{grid-row:span 2}
+  .brand.bph .bph-sh{background:linear-gradient(90deg,rgba(15,16,19,.92),rgba(15,16,19,.25) 75%)}
+  .brand.bph:first-child .bph-tx b{font-size:44px}
+  .brand.bph .bph-tx{max-width:420px}
+  .brand.bph::after{position:absolute;right:22px;top:14px;font:800 64px/1 var(--h);letter-spacing:-.05em;color:rgba(255,255,255,.14);pointer-events:none}
+  .brand.bph:nth-child(1)::after{content:"01"}.brand.bph:nth-child(2)::after{content:"02"}.brand.bph:nth-child(3)::after{content:"03"}
+  .brand.bph:not(:first-child) .bph-tx em{display:none}
+}
 .cartb:not(.on){display:none!important}
 .cartb.on{animation:cartIn .45s cubic-bezier(.34,1.36,.64,1)}
 /* Mi pedido · opción 1: naranja MerPro con bolsa, total y cantidad */
@@ -1906,7 +1922,7 @@ window.__MAIN = () => {
     setTimeout(() => $('sClose').focus({ preventScroll: true }), 60);
     track('ver_producto', { producto: p.id });
   }
-  function closeP() { sheet.classList.remove('on'); sheet.setAttribute('aria-hidden', 'true'); if (!$('dr').classList.contains('on')) { $('ov').classList.remove('on'); document.body.classList.remove('lock'); } lastS && lastS.focus && lastS.focus({ preventScroll: true }); }
+  function closeP() { V3.close(); sheet.classList.remove('on'); sheet.setAttribute('aria-hidden', 'true'); if (!$('dr').classList.contains('on')) { $('ov').classList.remove('on'); document.body.classList.remove('lock'); } lastS && lastS.focus && lastS.focus({ preventScroll: true }); }
   $('sClose').onclick = closeP;
   $('ov').onclick = () => { if ($('dr').classList.contains('on')) closeD(); else closeP(); };
   function views() {
@@ -1948,8 +1964,8 @@ window.__MAIN = () => {
   /* ===== Ficha: producto en 3D (girarlo, abrir cajones y puertas) y realidad aumentada ===== */
   const V3 = (() => {
     const BASE = '/catalogo3d/', box = $('sMain');
-    const SAME = ['carro-09','carro-10','carro-11','carro-12','carro-13','carro-14','carro-15','carro-16','carro-17','carro-18','carro-2e','carro-2em','mesa-trabajo','mesa-movil','armarios','estanteria','silla','mesa-comp','aleron','cesto','leneros','rampa-motos','rampa-autos','caballete','trailer'];
-    const RACING = ['amarok','hilux','ranger','frontier','s10'];
+    const SAME = ['carro-09','carro-10','carro-11','carro-12','carro-13','carro-14','carro-15','carro-16','carro-17','carro-18','carro-2e','carro-2em','mesa-trabajo','mesa-movil','armarios','estanteria','silla','mesa-comp','aleron','cesto','rampa-motos','rampa-autos'];
+    const RACING = []; // sin 3D: Racing (separadores y enganches), Caballete, Leñero, Soporte para tráiler, Starlink y Elevador
     const QUIETOS = ['carro-16','rampa-motos','rampa-autos','mesa-movil','estanteria','silla','leneros']; // no tienen partes que se muevan
     // qué modelo 3D corresponde a lo elegido en la ficha (el soporte Starlink y el elevador no llevan 3D)
     const idFor = (p, v) => {
@@ -1965,48 +1981,72 @@ window.__MAIN = () => {
     const AR_IMG = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22176%22%20height%3D%2242%22%20viewBox%3D%220%200%20176%2042%22%3E%3Crect%20width%3D%22176%22%20height%3D%2242%22%20rx%3D%2221%22%20fill%3D%22%23FF6A00%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.9%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20transform%3D%22translate%2813%209%29%22%3E%3Cpath%20d%3D%22M12%206.5l6%203.3v6.6l-6%203.3-6-3.3V9.8zM6%209.8l6%203.4%206-3.4M12%2013.2v6.5M1%206V2.5A1.5%201.5%200%200%201%202.5%201H6M18%201h3.5A1.5%201.5%200%200%201%2023%202.5V6M23%2018v3.5a1.5%201.5%200%200%201-1.5%201.5H18M6%2023H2.5A1.5%201.5%200%200%201%201%2021.5V18%22/%3E%3C/g%3E%3Ctext%20x%3D%2244%22%20y%3D%2226.5%22%20font-family%3D%22-apple-system%2CInter%2CArial%2Csans-serif%22%20font-size%3D%2214.5%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%3EVer%20en%20tu%20espacio%3C/text%3E%3C/svg%3E';
     const ios = (() => { try { return document.createElement('a').relList.supports('ar'); } catch (e) { return false; } })(), droid = /android/i.test(navigator.userAgent);
     const ui = document.createElement('div'); ui.className = 's3d'; ui.hidden = true;
-    ui.innerHTML = '<div class="s3sw" role="group" aria-label="Vista del producto"><button type="button" data-m="foto" aria-pressed="false">Foto</button><button type="button" data-m="3d" aria-pressed="true">3D</button></div>' +
+    ui.innerHTML = '<div class="s3sw" role="group" aria-label="Vista del producto"><button type="button" data-m="foto" aria-pressed="true">Foto</button><button type="button" data-m="3d" aria-pressed="false">Ver en 3D</button></div>' +
       (ios ? '<a class="s3ar" rel="ar" hidden><img alt="Ver en tu espacio" src="' + AR_IMG + '"></a>' : '<a class="s3ar" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 7.5l6 3.3v6.6l-6 3.3-6-3.3v-6.6zM6 10.8l6 3.4 6-3.4M12 14.2v6.5M3 7V4a1 1 0 0 1 1-1h3M17 3h3a1 1 0 0 1 1 1v3M21 17v3a1 1 0 0 1-1 1h-3M7 21H4a1 1 0 0 1-1-1v-3"/></svg>Ver en tu espacio</a>');
-    const tip = document.createElement('p'); tip.className = 's3tip'; tip.innerHTML = '<span></span><b></b>';
+    const tip = document.createElement('p'); tip.className = 's3tip'; tip.setAttribute('aria-live', 'polite'); tip.innerHTML = '<span></span><b></b>';
     box.appendChild(ui);
-    const ar = ui.querySelector('.s3ar');
-    let f = null, loaded = false, shown = null, id = null, on = false;
+    const ar = ui.querySelector('.s3ar'), b3 = ui.querySelector('[data-m="3d"]');
+    const SEC_OK = ['carro-14','carro-17','carro-18','carro-09','carro-10','carro-12','carro-11','carro-13','carro-15'];
+    const ACT = { cajones: 'Tocá un cajón para abrirlo', puertas: 'Tocá la puerta para abrirla', subir: 'Tocalo para subirlo', plegar: 'Tocalo para plegarlo', regular: 'Tocalo para regularlo', balde: 'Tocalo para volcar el balde', rebatir: 'Tocalo para rebatirlo', apilar: 'Tocalo para separar las piezas' };
+    let f = null, loaded = false, failed = false, shown = null, id = null, on = false, acts = [], tq = 0, tH = 0, tT = 0, wait = 0;
     const gris = () => !!(sm && sm.c) && conColor(id);
     const wantSec = () => !!(sm && sm.x.includes('secador'));
-    const send = () => { if (f && loaded && f.contentWindow) f.contentWindow.postMessage({ merpro: 1, id, c: gris() ? 'gris' : 'negro', sec: wantSec() }, '*'); };
+    const post = (m) => { if (f && loaded && f.contentWindow) f.contentWindow.postMessage(Object.assign({ merpro: 1 }, m), '*'); };
+    const send = () => post({ id, c: gris() ? 'gris' : 'negro', sec: wantSec(), pause: !on });
     const arLink = () => {
       const u = (e) => location.origin + BASE + 'ar/' + id + '-' + (gris() ? 'gris' : 'negro') + e;
-      ar.hidden = !id || !(ios || droid) || location.protocol !== 'https:';
+      ar.hidden = !on || !id || !(ios || droid) || location.protocol !== 'https:';
       if (ar.hidden) return;
       ar.href = ios ? u('.usdz') + '#allowsContentScaling=0' : 'intent://arvr.google.com/scene-viewer/1.0?file=' + encodeURIComponent(u('.glb')) + '&mode=ar_preferred&resizable=false&title=' + encodeURIComponent(sp ? sp.name : 'MerPro') + '#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;end;';
     };
-    const paintTip = () => { tip.querySelector('b').innerHTML = QUIETOS.includes(id) ? 'Arrastrá para girarlo' : 'Tocalo para abrirlo<em> · arrastrá para girarlo</em>'; };
-    const ok = () => { if (f) f.classList.toggle('ok', shown === id); };
+    // cartel que aparece cada 6 segundos con algo que se puede hacer sobre el 3D
+    const frases = () => {
+      const l = acts.map((g) => ACT[g]).filter(Boolean);
+      if (SEC_OK.includes(id) && !wantSec()) l.push('Sumá el soporte para secador abajo');
+      l.push('Arrastrá para girarlo');
+      return [...new Set(l)];
+    };
+    const tipStop = () => { clearInterval(tT); clearTimeout(tH); tip.classList.remove('vis'); };
+    const tipShow = () => {
+      if (!on || shown !== id || document.hidden) return;
+      const l = frases(); tip.querySelector('b').textContent = l[tq++ % l.length];
+      tip.classList.add('vis'); clearTimeout(tH); tH = setTimeout(() => tip.classList.remove('vis'), 3800);
+    };
+    const tipGo = () => { tipStop(); tq = 0; setTimeout(tipShow, 700); tT = setInterval(tipShow, 6000); };
+    const ok = () => { if (!f) return; const v = on && shown === id; f.classList.toggle('ok', v); box.classList.toggle('m3d', on); box.classList.toggle('l3d', on && !v); };
     const load = () => {
       if (f) return;
       f = document.createElement('iframe'); f.className = 's3f'; f.title = 'Producto en 3D. Arrastrá para girarlo y tocalo para abrir cajones y puertas';
       f.src = BASE + 'index.html#' + id + (gris() ? '-gris' : '') + '-ficha'; f.allow = 'xr-spatial-tracking';
       box.insertBefore(f, ui); box.insertBefore(tip, ui);
+      // si el 3D no responde, se vuelve a la foto y no se ofrece más
+      wait = setTimeout(() => { if (!loaded) { failed = true; mode('foto'); ui.hidden = true; } }, 15000);
     };
     addEventListener('message', (e) => {
       if (!f || e.source !== f.contentWindow || !e.data) return; const k = e.data.merpro3d;
-      if (k === 'shown') { loaded = true; shown = e.data.id; ui.hidden = !id; box.classList.toggle('m3d', on && !!id); ok(); send(); return; }
-      if (k === 'touch') tip.classList.add('used');
+      if (k === 'shown') { loaded = true; clearTimeout(wait); shown = e.data.id; acts = e.data.g || []; ok(); send(); arLink(); if (on && shown === id) tipGo(); return; }
+      if (k === 'touch') { tip.classList.remove('vis'); }
     });
-    const match = () => { if (!id) return; ok(); paintTip(); arLink(); send(); };
-    const mode = (m) => { on = m === '3d'; box.classList.toggle('m3d', on && loaded); ui.querySelectorAll('[data-m]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === m)); if (on) load(); };
-    ui.addEventListener('click', (e) => { e.stopPropagation(); const b = e.target.closest('[data-m]'); if (b) mode(b.dataset.m); if (e.target.closest('.s3ar')) track('ver_en_tu_espacio', { producto: sp && sp.id, modelo: id }); });
-    const pick = (p) => { id = idFor(p, sm ? sm.v : 0); ui.hidden = !id || !loaded; // los botones 3D y "Ver en tu espacio" aparecen recién cuando el visor 3D respondió
-      if (!id) { box.classList.remove('m3d'); on = false; } return id; };
+    const match = () => { if (!id) return; ok(); arLink(); send(); };
+    const mode = (m) => {
+      on = m === '3d' && !failed;
+      ui.querySelectorAll('[data-m]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === (on ? '3d' : 'foto'))));
+      if (on) load();
+      ok(); arLink(); send();
+      if (on && shown === id) tipGo(); else tipStop();
+    };
+    ui.addEventListener('click', (e) => { e.stopPropagation(); const b = e.target.closest('[data-m]'); if (b) { mode(b.dataset.m); if (b.dataset.m === '3d') track('ver_3d', { producto: sp && sp.id, modelo: id }); } if (e.target.closest('.s3ar')) track('ver_en_tu_espacio', { producto: sp && sp.id, modelo: id }); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) { tipStop(); post({ pause: true }); } else if (on) { send(); if (shown === id) tipGo(); } });
+    const pick = (p) => { id = idFor(p, sm ? sm.v : 0); ui.hidden = !id || failed; return id; };
     return {
-      open(p) { if (!pick(p)) return; tip.classList.remove('used'); mode('3d'); match(); },
+      // al abrir un producto se ve la foto; el 3D carga recién cuando el cliente toca "Ver en 3D"
+      open(p) { pick(p); mode('foto'); },
+      close() { if (on) mode('foto'); else { tipStop(); post({ pause: true }); } },
       sync(b) {
         if (!sp) return;
-        const before = id;
-        if (b.dataset.v != null) { pick(sp); if (!id) return; if (id !== before && !on) mode('3d'); }
+        if (b.dataset.v != null) { pick(sp); if (!id) { mode('foto'); return; } }
         if (!id) return;
         if (b.dataset.g != null) { mode('foto'); return; }
-        if (b.dataset.x === 'secador' && wantSec() && !on) mode('3d');
         match();
       }
     };
