@@ -1202,6 +1202,8 @@ body:has(#dr.on) .toast{visibility:hidden}
 /* la barra MERPRO con el pedido no queda fija arriba (celular y computadora), se va con la página */
 .nav{position:relative!important;top:auto!important}.tcover{display:none!important}
 /* "Mi pedido" aparece recién cuando hay algo en el pedido */
+/* la franja naranja de arriba queda por encima de la portada: el texto se ve entero y centrado */
+.top{position:relative;z-index:61}
 .cartb:not(.on){display:none!important}
 .cartb.on{animation:cartIn .45s cubic-bezier(.34,1.36,.64,1)}
 /* Mi pedido · opción 1: naranja MerPro con bolsa, total y cantidad */
@@ -1988,13 +1990,14 @@ window.__MAIN = () => {
     };
     addEventListener('message', (e) => {
       if (!f || e.source !== f.contentWindow || !e.data) return; const k = e.data.merpro3d;
-      if (k === 'shown') { loaded = true; shown = e.data.id; ok(); send(); return; }
+      if (k === 'shown') { loaded = true; shown = e.data.id; ui.hidden = !id; box.classList.toggle('m3d', on && !!id); ok(); send(); return; }
       if (k === 'touch') tip.classList.add('used');
     });
     const match = () => { if (!id) return; ok(); paintTip(); arLink(); send(); };
-    const mode = (m) => { on = m === '3d'; box.classList.toggle('m3d', on); ui.querySelectorAll('[data-m]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === m)); if (on) load(); };
+    const mode = (m) => { on = m === '3d'; box.classList.toggle('m3d', on && loaded); ui.querySelectorAll('[data-m]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === m)); if (on) load(); };
     ui.addEventListener('click', (e) => { e.stopPropagation(); const b = e.target.closest('[data-m]'); if (b) mode(b.dataset.m); if (e.target.closest('.s3ar')) track('ver_en_tu_espacio', { producto: sp && sp.id, modelo: id }); });
-    const pick = (p) => { id = idFor(p, sm ? sm.v : 0); ui.hidden = !id; if (!id) { box.classList.remove('m3d'); on = false; } return id; };
+    const pick = (p) => { id = idFor(p, sm ? sm.v : 0); ui.hidden = !id || !loaded; // los botones 3D y "Ver en tu espacio" aparecen recién cuando el visor 3D respondió
+      if (!id) { box.classList.remove('m3d'); on = false; } return id; };
     return {
       open(p) { if (!pick(p)) return; tip.classList.remove('used'); mode('3d'); match(); },
       sync(b) {
