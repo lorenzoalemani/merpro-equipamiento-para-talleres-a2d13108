@@ -1801,7 +1801,8 @@ window.__MAIN = () => {
     const hgo = (i) => { hk = (i + SL.length) % SL.length; SL.forEach((s, j) => s.classList.toggle('on', j === hk)); HS.start(SL[hk], TB[hk]); TB.forEach((t, j) => { t.classList.remove('on'); if (j === hk) { void t.offsetWidth; t.classList.add('on'); } }); };
     /* Cada marca dura lo que tardan en pasar todas sus fotos: 4 s por foto si tiene 3 o más, 4,5 s si tiene 2. */
     const HS = { t: 0, left: 0, at: 0, paused: false, ph: [], k: 0, per: 0,
-      start(sl, tb) { clearTimeout(this.t); const all = [...sl.querySelectorAll('.hs-ph')], off = sl._off || 0, n = Math.min(all.length, 4);
+      start(sl, tb) { clearTimeout(this.t); sl.querySelectorAll('img[data-src]').forEach((i) => { if (i.dataset.srcset) { i.srcset = i.dataset.srcset; i.removeAttribute('data-srcset'); } i.src = i.dataset.src; i.removeAttribute('data-src'); }); /* las fotos de cada marca se bajan recién cuando le toca */
+        const all = [...sl.querySelectorAll('.hs-ph')], off = sl._off || 0, n = Math.min(all.length, 4);
         /* hasta 4 fotos por pasada; si la marca tiene más, en la próxima vuelta sigue desde donde quedó */
         this.ph = Array.from({ length: n }, (_, j) => all[(off + j) % all.length]); sl._off = (off + n) % all.length; this.k = 0;
         all.forEach((x) => x.classList.toggle('on', x === this.ph[0])); const c = sl.querySelector('.hs-cap'); if (c && this.ph[0]) c.textContent = this.ph[0].dataset.cap;
@@ -2242,7 +2243,7 @@ window.__MAIN = () => {
         sl.appendChild(i);
       });
     });
-    setTimeout(function () { document.querySelectorAll('.hs-bg img[data-src]').forEach(function (i) { if (i.dataset.srcset) { i.srcset = i.dataset.srcset; i.removeAttribute('data-srcset'); } i.src = i.dataset.src; i.removeAttribute('data-src'); }); }, 1500);
+    setTimeout(function () { document.querySelectorAll('.hs-sl.on .hs-bg img[data-src]').forEach(function (i) { if (i.dataset.srcset) { i.srcset = i.dataset.srcset; i.removeAttribute('data-srcset'); } i.src = i.dataset.src; i.removeAttribute('data-src'); }); }, 1500);
   }
   // true si las fotos de la portada de la planilla son distintas de las que ya se ven
   function cambiaPortada(d) {
@@ -2271,7 +2272,7 @@ window.__MAIN = () => {
   }).catch(function () {});
 })();
 </script>
-<script>addEventListener("load",function(){setTimeout(function(){document.querySelectorAll("img[data-src]").forEach(function(i){if(i.dataset.srcset){i.srcset=i.dataset.srcset;i.removeAttribute("data-srcset")}i.src=i.dataset.src;i.removeAttribute("data-src")})},300)})</script><script>
+<script>addEventListener("load",function(){setTimeout(function(){document.querySelectorAll(".hs-sl.on img[data-src], img[data-src]:not(.hs-ph)").forEach(function(i){if(i.dataset.srcset){i.srcset=i.dataset.srcset;i.removeAttribute("data-srcset")}i.src=i.dataset.src;i.removeAttribute("data-src")})},300)})</script><script>
 /* las tarjetas de la tienda aparecen cuando entran en pantalla */
 (function () {
   var g = document.getElementById('grid'); if (!g) return;
